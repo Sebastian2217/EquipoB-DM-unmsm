@@ -16,6 +16,7 @@ BASE = Path(__file__).resolve().parents[2]
 INFORME = BASE / "docs" / "informe"
 MD = INFORME / "T15-informe.md"
 FIG = INFORME / "figuras"
+LOGO = FIG / "logo_unmsm.png"
 PLANTILLA = INFORME / "plantilla.docx"
 DOCX = INFORME / "TG15_GrupoB_Informe.docx"
 PDF = INFORME / "TG15_GrupoB_Informe.pdf"
@@ -195,6 +196,16 @@ def generar_docx(bloques):
         nuevo.font.name = "Times New Roman"
         nuevo.font.size = Pt(12)
 
+    # El escudo de la plantilla viene a 6,3 cm; se ajusta a 4,6 cm (tamaño de la
+    # carátula de referencia del curso) para que DOCX y PDF coincidan.
+    for anchor in doc.element.body.iter(qn("wp:anchor")):
+        lado = 1656000  # 4,6 cm en EMU
+        for etiqueta in ("wp:extent", "a:ext"):
+            for nodo in anchor.iter(qn(etiqueta)):
+                nodo.set("cx", str(lado))
+                nodo.set("cy", str(lado))
+        break
+
     # Estilo del cuerpo.
     normal = doc.styles["Normal"]
     normal.font.name = "Times New Roman"
@@ -225,6 +236,9 @@ def generar_docx(bloques):
             p.paragraph_format.first_line_indent = Cm(-0.4)
         run_con_formato(p, texto, negrita=negrita, cursiva=cursiva, tam=tam, color=color)
         return p
+
+    # La carátula ocupa su propia página, como en el PDF.
+    doc.add_page_break()
 
     # Contenido estático (sin números de página para no depender de Word).
     parrafo("Contenido", tam=15, negrita=True, color=RGBColor(0x77, 0x1A, 0x23), despues=8)
@@ -518,14 +532,16 @@ def generar_pdf(bloques):
 
     historia = []
     # Portada
-    historia += [Spacer(1, 1.0 * cm)]
+    historia += [Spacer(1, 0.4 * cm)]
     for t, tam, negrita, estilo in [
         ("Universidad Nacional Mayor de San Marcos", 14, True, "c"),
         ("Universidad del Perú, Decana de América", 10.5, False, "c"),
         ("Facultad de Ingeniería de Sistemas e Informática", 10.5, False, "c"),
     ]:
         historia.append(Paragraph(t, ParagraphStyle("p", parent=est["cuerpo"], fontName=familia + "-Bold" if negrita and familia == "Arial" else (familia if not negrita else "Helvetica-Bold"), fontSize=tam, leading=tam * 1.25, alignment=TA_CENTER, spaceAfter=2)))
-    historia += [Spacer(1, 1.6 * cm),
+    historia += [Spacer(1, 0.45 * cm),
+                 Image(str(LOGO), width=4.6 * cm, height=4.6 * cm, hAlign="CENTER"),
+                 Spacer(1, 0.7 * cm),
                  Paragraph("Ernesto Investing AI", ParagraphStyle("p", parent=est["cuerpo"], fontName=familia + "-Bold" if familia == "Arial" else "Helvetica-Bold", fontSize=22, leading=26, alignment=TA_CENTER, textColor=granate, spaceAfter=4)),
                  Paragraph("TG15 · Sistema Web Integrado Investing AI", ParagraphStyle("p", parent=est["cuerpo"], fontName=familia, fontSize=14, leading=18, alignment=TA_CENTER, spaceAfter=2)),
                  Paragraph("Informe del trabajo grupal — " + FECHA, ParagraphStyle("p", parent=est["cuerpo"], fontName=familia + "-Italic" if familia == "Arial" else "Helvetica-Oblique", fontSize=11, leading=14, alignment=TA_CENTER, textColor=gris, spaceAfter=26)),
