@@ -23,6 +23,7 @@
 ### CSS3: https://developer.mozilla.org/es/docs/Web/CSS
 ### JavaScript: https://developer.mozilla.org/es/docs/Web/JavaScript
 ### ECharts: https://echarts.apache.org/
+### MediaPipe (cámara, bajo demanda): https://ai.google.dev/edge/mediapipe/solutions/vision/task_vision
 ### Python: https://www.python.org/
 ### pandas: https://pandas.pydata.org/
 ### NumPy: https://numpy.org/
