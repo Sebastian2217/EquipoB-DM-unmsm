@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- GitHub Pages sirve esta página para CUALQUIER ruta desconocida, a cualquier profundidad (/repo/a/b): la base se fija
+     antes de cargar estilos y scripts para que las rutas relativas funcionen. En github.io, la base es /<repositorio>/;
+     en un servidor local, la raíz. (Spec W14 G.5.2: ruta inválida con salida) -->
+<script>(function () { var s = location.pathname.split("/"), b = /\.github\.io$/.test(location.hostname) && s[1] ? "/" + s[1] + "/" : "/";
+  document.write('<base href="' + b + '">'); })();</script>
+<title data-i18n="pagina404.titulo_pagina">Página no encontrada · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<meta name="robots" content="noindex">
+</head>
+<body data-page="no-encontrada">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="pagina404.titulo">Página no encontrada</h1>
+<p class="sub" data-i18n="pagina404.sub">La dirección no corresponde a ninguna página del sistema.</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
+<section class="card no-encontrada" aria-labelledby="h-salidas">
+  <h2 id="h-salidas" data-i18n="pagina404.salidas">¿Adónde quieres ir?</h2>
+  <p data-i18n="pagina404.texto">Puede que el enlace esté mal escrito o sea de una versión anterior del sitio.</p>
+  <p class="mut"><span data-i18n="pagina404.pedida">Dirección pedida:</span> <code id="ruta-pedida"></code></p>
+  <p class="acciones">
+    <a class="btn primary" href="index.html" data-i18n="pagina404.inicio">Ir al Dashboard</a>
+    <button type="button" id="abrir-buscador-404" data-abrir-buscador data-i18n="pagina404.buscar">Buscar en el sistema</button>
+    <a class="btn" href="ayuda.html" data-i18n="pagina404.ayuda">Ver la Ayuda</a>
+  </p>
+</section>
+<script src="js/no-encontrada.js"></script>
+</main></body></html>
