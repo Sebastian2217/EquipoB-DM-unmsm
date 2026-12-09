@@ -14,7 +14,7 @@ se opera en vivo sobre el sitio publicado.
 
 **Sistema:** <https://sebastian2217.github.io/EquipoB-DM-unmsm/>
 **Repositorio:** <https://github.com/Sebastian2217/EquipoB-DM-unmsm>
-**Diagrama para mostrar:** `docs/uml/01_componentes.png`
+**Diagrama para mostrar:** `docs/uml/T15_01_componentes.png`
 
 ---
 
