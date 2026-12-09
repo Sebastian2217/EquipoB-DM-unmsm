@@ -22,17 +22,17 @@ se opera en vivo sobre el sitio publicado.
 
 | # | Integrante | Bloque | Desde | Hasta | Qué se ve en pantalla |
 |---|---|---|---|---|---|
-| 1 | Espinoza Carlos, Diego Sebastian | Apertura | 0:00 | 0:25 | Portada del sistema |
-| 2 | Huancas Sánchez, Edgar Fernando | Arquitectura | 0:25 | 1:15 | Diagrama de componentes |
-| 3 | Limachi Sarmiento, Jose Luis | Arquitectura | 1:15 | 2:00 | GitHub: repo, Actions, Pages |
-| 4 | Lopez Salinas, Leonardo Miguel | Demo M1 | 2:00 | 2:50 | `noticias.html` |
-| 5 | Moreno Zevallos, Eva Lucia | Demo M2 | 2:50 | 3:40 | `noticias.html` (señal de texto) |
-| 6 | Munayco Sirlopu, Ronald Alfredo | Demo M3 | 3:40 | 4:30 | `noticias.html` (recomendación) |
-| 7 | Munayco Vivanco, Renzo Alexander | Demo M4 | 4:30 | 5:20 | `clustering_carteras.html` + «Enviar» |
-| 8 | Ramos Sifuentes, Marcelo Alfonso | Demo T9 y T11 | 5:20 | 6:00 | `clustering_activos.html`, `grafo_correlacion.html` |
-| 9 | Sandoval Falcon, David Brian | Honestidad | 6:00 | 7:00 | `series_tiempo.html`, `interpretabilidad.html` |
-| 10 | Victoria Escudero, Raul Antonio | Honestidad | 7:00 | 8:00 | `docs/informe` o tabla de límites |
-| 11 | Rojas Huamaní, Percy Ares | Cierre | 8:00 | 9:00 | Portada + conclusión |
+| 1 | Integrante 1 | Apertura | 0:00 | 0:25 | Portada del sistema |
+| 2 | Integrante 2 | Arquitectura | 0:25 | 1:15 | Diagrama de componentes |
+| 3 | Integrante 3 | Arquitectura | 1:15 | 2:00 | GitHub: repo, Actions, Pages |
+| 4 | Integrante 4 | Demo M1 | 2:00 | 2:50 | `noticias.html` |
+| 5 | Integrante 5 | Demo M2 | 2:50 | 3:40 | `noticias.html` (señal de texto) |
+| 6 | Integrante 6 | Demo M3 | 3:40 | 4:30 | `noticias.html` (recomendación) |
+| 7 | Integrante 7 | Demo M4 | 4:30 | 5:20 | `clustering_carteras.html` + «Enviar al módulo de clustering» |
+| 8 | Integrante 8 | Demo T9 y T11 | 5:20 | 6:00 | `clustering_activos.html`, `grafo_correlacion.html` |
+| 9 | Integrante 9 | Honestidad | 6:00 | 7:00 | `series_tiempo.html`, `interpretabilidad.html` |
+| 10 | Integrante 10 | Honestidad | 7:00 | 8:00 | `docs/informe` o tabla de límites |
+| 11 | Integrante 11 | Cierre | 8:00 | 9:00 | Portada + conclusión |
 
 **Regla del reparto:** cada uno habla una sola vez, 40 a 55 segundos, y mientras
 habla es él quien mueve el ratón. Nada de leer mirando la cámara sin operar.
@@ -41,7 +41,7 @@ habla es él quien mueve el ratón. Nada de leer mirando la cámara sin operar.
 
 ## Bloque 1 · Apertura y arquitectura (0:00 – 2:00)
 
-### 1. Diego (0:00 – 0:25)
+### Integrante 1 (0:00 – 0:25)
 
 > «Buenos días, somos el Equipo B de Minería de Datos. Les presentamos el Sistema
 > Web Integrado Investing AI: noticias, sentimiento, clustering de carteras y los
@@ -51,7 +51,7 @@ habla es él quien mueve el ratón. Nada de leer mirando la cámara sin operar.
 
 Mostrar la portada del sistema ya cargada.
 
-### 2. Edgar (0:25 – 1:15)
+### Integrante 2 (0:25 – 1:15)
 
 > «Esta es la arquitectura. Arriba, dos fuentes de datos: precios de Yahoo Finance
 > con `yfinance` y noticias de once fuentes RSS y APIs. Abajo, el pipeline en Python:
@@ -63,7 +63,7 @@ Mostrar la portada del sistema ya cargada.
 
 Mostrar `docs/uml/T15_01_componentes.png` y señalar el flujo Python → JSON → sitio.
 
-### 3. José Luis (1:15 – 2:00)
+### Integrante 3 (1:15 – 2:00)
 
 > «Ese contrato entre Python y el sitio son ocho JSON del T15, uno por módulo, con
 > fecha y método declarados. Se validan dos veces: en Python con
@@ -78,7 +78,7 @@ Mostrar la pestaña Actions con la ejecución en verde y luego el repo.
 
 ## Bloque 2 · Demostración en vivo (2:00 – 6:00)
 
-### 4. Leonardo (2:00 – 2:50) · M1, noticias y calidad
+### Integrante 4 (2:00 – 2:50) · M1, noticias y calidad
 
 > «Entramos a Noticias. El corpus tiene 2 173 documentos y quedan 2 013 únicos tras
 > la deduplicación. La guía pedía reemplazar el título exacto por casi duplicados
@@ -88,7 +88,7 @@ Mostrar la pestaña Actions con la ejecución en verde y luego el repo.
 > debajo del mínimo de 20 documentos que la guía marca como baja confianza; aun
 > así, XLRE es el menos cubierto y lo decimos.»
 
-### 5. Eva (2:50 – 3:40) · M2, señal de texto
+### Integrante 5 (2:50 – 3:40) · M2, señal de texto
 
 > «Cada activo recibe una señal de texto entre 0 y 1: probabilidad de ánimo
 > alcista. La construimos con cinco motores: VADER, un modelo de lenguaje, FinBERT,
@@ -99,7 +99,12 @@ Mostrar la pestaña Actions con la ejecución en verde y luego el repo.
 > Y la ablación es incómoda: si quitamos el nombre del activo, el AUC sube 0,063.
 > Es decir, parte de la señal era reconocer el ticker, no el sentimiento.»
 
-### 6. Ronald (3:40 – 4:30) · M3, recomendación con fuerza
+> «Un aviso que conviene dejar claro: las páginas del curso —clasificación,
+> regresión, optimizador— usan el escenario sintético de la línea base y lo dicen
+> en pantalla; los módulos del T15 usan datos reales del 8 de diciembre, noticias
+> descargadas y precios de Yahoo Finance.»
+
+### Integrante 6 (3:40 – 4:30) · M3, recomendación con fuerza
 
 > «La recomendación combina cuatro señales: clasificadores, regresión, tendencia y
 > texto. Cada una vota, y se recomienda SUBE con tres o cuatro votos, BAJA con uno
@@ -110,7 +115,7 @@ Mostrar la pestaña Actions con la ejecución en verde y luego el repo.
 > información nueva en este corte. La página muestra la fuerza de cada
 > recomendación y el detalle de los cuatro votos.»
 
-### 7. Renzo (4:30 – 5:20) · M4, «Enviar» una cartera
+### Integrante 7 (4:30 – 5:20) · M4, «Enviar» una cartera
 
 > «Pasamos a Clustering de carteras. El sistema arma cinco carteras. Elijo
 > Conservador, que tiene 15 activos, y presiono «Enviar al módulo de clustering».
@@ -122,7 +127,7 @@ Mostrar la pestaña Actions con la ejecución en verde y luego el repo.
 > Agresivo. El botón no manda nada a un servidor; el cálculo ocurre en la página
 > con los datos del JSON.»
 
-### 8. Marcelo (5:20 – 6:00) · T9 y T11
+### Integrante 8 (5:20 – 6:00) · T9 y T11
 
 > «En Clustering de activos, el jerárquico sobre 1 menos correlación deja 9 grupos,
 > con silueta 0,279 y correlación cofenética 0,870. En el grafo de correlación, con
@@ -134,7 +139,7 @@ Mostrar la pestaña Actions con la ejecución en verde y luego el repo.
 
 ## Bloque 3 · Honestidad (6:00 – 8:00)
 
-### 9. David (6:00 – 7:00)
+### Integrante 9 (6:00 – 7:00)
 
 > «Ahora lo que no salió bien. Series de tiempo: probamos una media móvil de 20
 > sesiones contra la persistencia, que es repetir el último cierre. En los 26
@@ -145,7 +150,7 @@ Mostrar la pestaña Actions con la ejecución en verde y luego el repo.
 > días hábiles, así que no concluimos nada. Y el universo es fijo de 26 activos,
 > con sesgo de supervivencia. Nada de esto es asesoría de inversión.»
 
-### 10. Raúl (7:00 – 8:00)
+### Integrante 10 (7:00 – 8:00)
 
 > «Qué falta y por qué. El optimizador con `cvxpy` de la línea base no lo
 > ejecutamos en nuestros equipos, así que no lo presentamos como resultado propio.
@@ -159,7 +164,7 @@ Mostrar la pestaña Actions con la ejecución en verde y luego el repo.
 
 ## Bloque 4 · Cierre (8:00 – 9:00)
 
-### 11. Percy (8:00 – 9:00)
+### Integrante 11 (8:00 – 9:00)
 
 > «El reparto fue por capas: datos, modelos, interfaz y pruebas. Lo que aprendimos
 > es que el trabajo difícil no fue el gráfico, sino el contrato: dejar por escrito
@@ -191,3 +196,4 @@ un fallo explicado no resta, uno escondido sí.
 - «El modelo predice el precio» → «el modelo estima una probabilidad».
 - «Da ganancia segura» → «el resultado es simulado y puede fallar».
 - «El texto mejora la recomendación» → «en este corte no cambió ninguna».
+- «Todo el sistema es sintético» → «el curso usa datos sintéticos; el T15, datos reales».
