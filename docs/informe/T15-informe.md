@@ -64,6 +64,10 @@ está en `data_real/meta.json`, que también conserva el SHA-256 de
 `cierres_historicos.json`. El universo es fijo y no se amplía con activos que
 aparecieron después del corte.
 
+El portafolio del Equipo B es ese universo de 26 activos de la línea base: el
+equipo no definió una canasta propia en los trabajos previos, de modo que M1–M4 y
+T9–T14 se ejecutan sobre los mismos activos y así lo declaran los contratos.
+
 ### 2.2 Reglas de cálculo
 
 - Distancia entre activos: `1 − r`, enlace promedio, corte 0,5.
