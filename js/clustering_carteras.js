@@ -191,10 +191,26 @@
     EIA.ui.anunciar(t("clustering_carteras.descarga_lista"));
   }
 
+  /** Lleva a la tabla comparativa y anuncia qué cartera concentra más. */
+  function comparar() {
+    const caja = document.getElementById("tabla-carteras");
+    if (!caja) return;
+    const cap = caja.querySelector("caption");
+    if (cap) {
+      cap.setAttribute("tabindex", "-1");
+      cap.focus({ preventScroll: true });
+    }
+    caja.scrollIntoView({ block: "start" });
+    const c = concentracion(D.c13);
+    EIA.ui.anunciar(c ? t("clustering_carteras.comparar_anuncio", { cartera: c.peor.nombre }) : t("clustering_carteras.comparar"));
+  }
+
   function enlazar() {
     if (enlazado) return;
     enlazado = true;
     $("#btn-recalcular").addEventListener("click", () => { recalcularYpintar(); });
+    const btnComparar = $("#btn-comparar");
+    if (btnComparar) btnComparar.addEventListener("click", () => { comparar(); });
     $("#btn-descargar").addEventListener("click", () => { if (R) descargar(); });
   }
 

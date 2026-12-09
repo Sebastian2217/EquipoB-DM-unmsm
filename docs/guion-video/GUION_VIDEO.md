@@ -113,12 +113,14 @@ Mostrar la pestaña Actions con la ejecución en verde y luego el repo.
 ### 7. Renzo (4:30 – 5:20) · M4, «Enviar» una cartera
 
 > «Pasamos a Clustering de carteras. El sistema arma cinco carteras. Elijo
-> Conservador, que tiene 15 activos, y presiono «Enviar». El sitio recalcula el
-> dendrograma en el navegador: 7 grupos, ENC 5,83 y razón de diversificación 2,34.
-> Cambio a Agresivo: 26 activos, 9 grupos, pero ENC 2,69 y el grupo mayor pesa
-> 51 %. Es decir, tiene más activos y está menos diversificada: eso es exactamente
-> lo que el ENC sirve para mostrar. El botón no manda nada a un servidor; el
-> cálculo ocurre en la página con los datos del JSON.»
+> Conservador, que tiene 15 activos, y presiono «Enviar al módulo de clustering».
+> El sitio recalcula el dendrograma en el navegador: 7 grupos, ENC 5,83 y razón de
+> diversificación 2,34. Cambio a Agresivo: 26 activos, 9 grupos, pero ENC 2,69 y el
+> grupo mayor pesa 51 %. Es decir, tiene más activos y está menos diversificada:
+> eso es exactamente lo que el ENC sirve para mostrar. Con «Comparar las cuatro
+> carteras», la tabla queda alineada y el anuncio dice cuál concentra más:
+> Agresivo. El botón no manda nada a un servidor; el cálculo ocurre en la página
+> con los datos del JSON.»
 
 ### 8. Marcelo (5:20 – 6:00) · T9 y T11
 
