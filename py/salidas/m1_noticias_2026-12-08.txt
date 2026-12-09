@@ -1,0 +1,393 @@
+M1 · noticias, fuente nueva y calidad del corpus
+Script    : py/m1_noticias.py
+Artefacto : data_real/t15/11_noticias_calidad.json
+Ejecutado : 2026-12-08 08:43 (America/Lima)
+Semilla   : 2026
+----------------------------------------------------------------------
+{
+  "cobertura": {
+    "activo_menos_cubierto": "XLRE",
+    "activos_baja_confianza": [],
+    "max": 117,
+    "mediana": 73.0,
+    "min": 59
+  },
+  "corpus": {
+    "documentos": 2173,
+    "documentos_fuente_nueva": 7,
+    "documentos_unicos": 2013,
+    "duplicados_titulo_exacto": 153,
+    "fuentes": [
+      "BBC Business RSS",
+      "Bing News RSS",
+      "CNBC Investing RSS",
+      "CNBC RSS",
+      "Google News RSS",
+      "Hacker News",
+      "MarketWatch RSS",
+      "Nasdaq Markets RSS",
+      "Seeking Alpha RSS",
+      "StockTwits",
+      "Yahoo Finance RSS"
+    ],
+    "n_fuentes": 11,
+    "pares_casi_duplicados": 220,
+    "pct_repeticion_global": 0.07363092498849522,
+    "sin_activo_asignado": 0
+  },
+  "descripcion": "Calidad del corpus de noticias por activo: cobertura, repetición y frescura.",
+  "ejemplos_casi_duplicados": [
+    {
+      "a": "$XLK $XLF $XLB Progress on the open calls, Dec 1 close. XLK/XLF, tech over financials, from 2.9106: 2.9124 at the close, +0.1%. Bar 3.0093 on Dec 7, stop 2.6144",
+      "b": "$XLK $XLF $XLB Progress on the open calls, Dec 1 close. XLK/XLF, tech over financials, from 2.9106: 2.9124 at the close, +0.1%. Bar 3.0093 on Dec 7, stop 2.6144",
+      "coseno": 1.0,
+      "fuente_a": "StockTwits",
+      "fuente_b": "StockTwits"
+    },
+    {
+      "a": "$XLK $XLF $XLB Progress on the open calls, Dec 1 close. XLK/XLF, tech over financials, from 2.9106: 2.9124 at the close, +0.1%. Bar 3.0093 on Dec 7, stop 2.6144",
+      "b": "$XLK $XLF $XLB Progress on the open calls, Dec 1 close. XLK/XLF, tech over financials, from 2.9106: 2.9124 at the close, +0.1%. Bar 3.0093 on Dec 7, stop 2.6144",
+      "coseno": 1.0,
+      "fuente_a": "StockTwits",
+      "fuente_b": "StockTwits"
+    },
+    {
+      "a": "$XLK $XLF $XLB Progress on the open calls, Dec 1 close. XLK/XLF, tech over financials, from 2.9106: 2.9124 at the close, +0.1%. Bar 3.0093 on Dec 7, stop 2.6144",
+      "b": "$XLK $XLF $XLB Progress on the open calls, Dec 1 close. XLK/XLF, tech over financials, from 2.9106: 2.9124 at the close, +0.1%. Bar 3.0093 on Dec 7, stop 2.6144",
+      "coseno": 1.0,
+      "fuente_a": "StockTwits",
+      "fuente_b": "StockTwits"
+    },
+    {
+      "a": "Broadcom (AVGO) Heads Into December 9 Earnings With AI Chip Demand In Focus",
+      "b": "Broadcom (AVGO) Heads Into December 9 Earnings With AI Chip Demand In Focus",
+      "coseno": 1.0,
+      "fuente_a": "Yahoo Finance RSS",
+      "fuente_b": "Yahoo Finance RSS"
+    },
+    {
+      "a": "01 Quantum Ahead of the Curve as AI Reshapes the Global Cybersecurity Landscape",
+      "b": "01 Quantum Ahead of the Curve as AI Reshapes the Global Cybersecurity Landscape",
+      "coseno": 1.0,
+      "fuente_a": "Yahoo Finance RSS",
+      "fuente_b": "Yahoo Finance RSS"
+    },
+    {
+      "a": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+      "b": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+      "coseno": 1.0,
+      "fuente_a": "Yahoo Finance RSS",
+      "fuente_b": "Yahoo Finance RSS"
+    },
+    {
+      "a": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+      "b": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+      "coseno": 1.0,
+      "fuente_a": "Yahoo Finance RSS",
+      "fuente_b": "Yahoo Finance RSS"
+    },
+    {
+      "a": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+      "b": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+      "coseno": 1.0,
+      "fuente_a": "Yahoo Finance RSS",
+      "fuente_b": "Yahoo Finance RSS"
+    }
+  ],
+  "fecha_corte": "2026-12-08",
+  "fuentes": [
+    {
+      "estado_http": 200,
+      "items": 15,
+      "licencia": "Contenido de Nasdaq; titulos y resumenes citados con enlace a la fuente y uso educativo. No se redistribuye el texto completo.",
+      "nombre": "Nasdaq Markets RSS",
+      "ok": true,
+      "robots": {
+        "disponible": true,
+        "lineas": 84,
+        "url": "https://www.nasdaq.com/robots.txt"
+      },
+      "url": "https://www.nasdaq.com/feed/rssoutbound?category=Markets"
+    },
+    {
+      "estado_http": 200,
+      "items": 46,
+      "licencia": "BBC News RSS para uso personal y educativo; se cita la fuente y se enlaza la nota original.",
+      "nombre": "BBC Business RSS",
+      "ok": true,
+      "robots": {
+        "disponible": true,
+        "lineas": 217,
+        "url": "https://www.bbc.co.uk/robots.txt"
+      },
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml"
+    }
+  ],
+  "limites": [
+    "La fuente nueva se consulta una vez por ejecucion; no se hace scraping de noteas completas.",
+    "La asignacion de activos es por ticker o nombre en el titulo/resumen y puede tener falsos positivos.",
+    "La marca de baja confianza usa el numero de documentos unicos, no su calidad editorial."
+  ],
+  "metodo": {
+    "agente": "TG15-InvestingAI/1.0 (proyecto academico FISI-UNMSM; uso educativo)",
+    "deduplicacion": "titulo normalizado (exacto) y TF-IDF de titulo+resumen con coseno > 0,90",
+    "dias_recientes": 7,
+    "minimo_documentos_confianza": 20,
+    "umbral_casi_duplicado": 0.9,
+    "vectorizador": {
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "stop_words": "english",
+      "sublinear_tf": true
+    }
+  },
+  "tabla_activos": [
+    {
+      "baja_confianza": false,
+      "documentos": 67,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 59,
+      "fuentes": 4,
+      "pct_repeticion": 0.11940298507462688,
+      "pct_ultimos_7d": 0.13432835820895522,
+      "ticker": "XLRE"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 75,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 61,
+      "fuentes": 4,
+      "pct_repeticion": 0.18666666666666665,
+      "pct_ultimos_7d": 0.8933333333333333,
+      "ticker": "MSFT"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 68,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 62,
+      "fuentes": 4,
+      "pct_repeticion": 0.08823529411764708,
+      "pct_ultimos_7d": 0.16176470588235295,
+      "ticker": "XLC"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 69,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 62,
+      "fuentes": 4,
+      "pct_repeticion": 0.10144927536231885,
+      "pct_ultimos_7d": 0.463768115942029,
+      "ticker": "XLF"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 65,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 64,
+      "fuentes": 4,
+      "pct_repeticion": 0.01538461538461533,
+      "pct_ultimos_7d": 0.03076923076923077,
+      "ticker": "EPU"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 75,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 69,
+      "fuentes": 4,
+      "pct_repeticion": 0.07999999999999996,
+      "pct_ultimos_7d": 0.64,
+      "ticker": "XLK"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 78,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 69,
+      "fuentes": 4,
+      "pct_repeticion": 0.11538461538461542,
+      "pct_ultimos_7d": 0.3717948717948718,
+      "ticker": "XLP"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 72,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 69,
+      "fuentes": 4,
+      "pct_repeticion": 0.04166666666666663,
+      "pct_ultimos_7d": 0.1111111111111111,
+      "ticker": "XLU"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 78,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 70,
+      "fuentes": 4,
+      "pct_repeticion": 0.10256410256410253,
+      "pct_ultimos_7d": 0.5897435897435898,
+      "ticker": "XLE"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 76,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 70,
+      "fuentes": 4,
+      "pct_repeticion": 0.07894736842105265,
+      "pct_ultimos_7d": 0.15789473684210525,
+      "ticker": "XLY"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 71,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 71,
+      "fuentes": 3,
+      "pct_repeticion": 0.0,
+      "pct_ultimos_7d": 0.04225352112676056,
+      "ticker": "BVN"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 86,
+      "documentos_fuente_nueva": 2,
+      "documentos_unicos": 73,
+      "fuentes": 6,
+      "pct_repeticion": 0.15116279069767447,
+      "pct_ultimos_7d": 1.0,
+      "ticker": "QQQ"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 85,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 73,
+      "fuentes": 6,
+      "pct_repeticion": 0.14117647058823535,
+      "pct_ultimos_7d": 0.8705882352941177,
+      "ticker": "SPY"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 79,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 73,
+      "fuentes": 4,
+      "pct_repeticion": 0.07594936708860756,
+      "pct_ultimos_7d": 0.21518987341772153,
+      "ticker": "XLI"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 80,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 76,
+      "fuentes": 4,
+      "pct_repeticion": 0.050000000000000044,
+      "pct_ultimos_7d": 0.0625,
+      "ticker": "XLB"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 83,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 76,
+      "fuentes": 4,
+      "pct_repeticion": 0.08433734939759041,
+      "pct_ultimos_7d": 0.3614457831325301,
+      "ticker": "XLV"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 80,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 77,
+      "fuentes": 4,
+      "pct_repeticion": 0.03749999999999998,
+      "pct_ultimos_7d": 0.125,
+      "ticker": "SCCO"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 82,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 79,
+      "fuentes": 4,
+      "pct_repeticion": 0.03658536585365857,
+      "pct_ultimos_7d": 0.3170731707317073,
+      "ticker": "BHP"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 83,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 83,
+      "fuentes": 4,
+      "pct_repeticion": 0.0,
+      "pct_ultimos_7d": 0.3855421686746988,
+      "ticker": "B"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 83,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 83,
+      "fuentes": 4,
+      "pct_repeticion": 0.0,
+      "pct_ultimos_7d": 0.012048192771084338,
+      "ticker": "FSM"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 97,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 87,
+      "fuentes": 5,
+      "pct_repeticion": 0.1030927835051546,
+      "pct_ultimos_7d": 0.7216494845360825,
+      "ticker": "GOOGL"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 99,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 91,
+      "fuentes": 6,
+      "pct_repeticion": 0.08080808080808077,
+      "pct_ultimos_7d": 0.8585858585858586,
+      "ticker": "AMZN"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 98,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 93,
+      "fuentes": 5,
+      "pct_repeticion": 0.05102040816326525,
+      "pct_ultimos_7d": 0.8061224489795918,
+      "ticker": "AAPL"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 101,
+      "documentos_fuente_nueva": 0,
+      "documentos_unicos": 99,
+      "fuentes": 5,
+      "pct_repeticion": 0.01980198019801982,
+      "pct_ultimos_7d": 0.6534653465346535,
+      "ticker": "META"
+    },
+    {
+      "baja_confianza": false,
+      "documentos": 110,
+      "documentos_fuente_nueva": 1,
+      "docu
+... (recortado a 12000 caracteres; el artefacto completo está en data_real/t15/11_noticias_calidad.json)

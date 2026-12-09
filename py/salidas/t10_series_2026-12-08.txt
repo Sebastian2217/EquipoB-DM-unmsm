@@ -1,0 +1,480 @@
+T10 · series de tiempo
+Script    : py/t10_series.py
+Artefacto : data_real/t15/15_series_tiempo.json
+Ejecutado : 2026-12-08 08:49 (America/Lima)
+Semilla   : 2026
+----------------------------------------------------------------------
+{
+  "activos": [
+    {
+      "cobertura_banda": 0.802954,
+      "cobertura_banda_persistencia": 0.93686,
+      "mae_modelo": 3.261062,
+      "mae_persistencia": 1.122897,
+      "mejora_mae_pct": -190.4152,
+      "n_observaciones": 4258,
+      "n_prueba": 4197,
+      "rmse_modelo": 5.424898,
+      "rmse_persistencia": 2.151437,
+      "serie": [
+        {
+          "banda_inf": 287.7639,
+          "banda_sup": 318.4712,
+          "cierre": 295.4705,
+          "fecha": "2026-06-17",
+          "media": 303.1176
+        },
+        {
+          "banda_inf": 287.3677,
+          "banda_sup": 318.4441,
+          "cierre": 297.5272,
+          "fecha": "2026-06-18",
+          "media": 302.9059
+        },
+        {
+          "banda_inf": 286.7459,
+          "banda_sup": 318.2692,
+          "cierre": 296.5288,
+          "fecha": "2026-06-22",
+          "media": 302.5076
+        },
+        {
+          "banda_inf": 285.8248,
+          "banda_sup": 317.7407,
+          "cierre": 293.8231,
+          "fecha": "2026-06-23",
+          "media": 301.7827
+        },
+        {
+          "banda_inf": 284.8391,
+          "banda_sup": 317.2038,
+          "cierre": 292.6051,
+          "fecha": "2026-06-24",
+          "media": 301.0215
+        },
+        {
+          "banda_inf": 279.9963,
+          "banda_sup": 318.4824,
+          "cierre": 274.7042,
+          "fecha": "2026-06-25",
+          "media": 299.2394
+        },
+        {
+          "banda_inf": 278.3074,
+          "banda_sup": 317.303,
+          "cierre": 283.3202,
+          "fecha": "2026-06-26",
+          "media": 297.8052
+        },
+        {
+          "banda_inf": 276.5993,
+          "banda_sup": 315.9839,
+          "cierre": 281.2835,
+          "fecha": "2026-06-29",
+          "media": 296.2916
+        },
+        {
+          "banda_inf": 276.0099,
+          "banda_sup": 314.8811,
+          "cierre": 288.8911,
+          "fecha": "2026-06-30",
+          "media": 295.4455
+        },
+        {
+          "banda_inf": 277.0905,
+          "banda_sup": 311.7219,
+          "cierre": 293.903,
+          "fecha": "2026-07-01",
+          "media": 294.4062
+        },
+        {
+          "banda_inf": 277.2854,
+          "banda_sup": 311.3643,
+          "cierre": 308.1299,
+          "fecha": "2026-07-02",
+          "media": 294.3248
+        },
+        {
+          "banda_inf": 277.0729,
+          "banda_sup": 311.7195,
+          "cierre": 312.1534,
+          "fecha": "2026-07-06",
+          "media": 294.3962
+        },
+        {
+          "banda_inf": 276.7102,
+          "banda_sup": 312.4137,
+          "cierre": 310.1566,
+          "fecha": "2026-07-07",
+          "media": 294.5619
+        },
+        {
+          "banda_inf": 275.763,
+          "banda_sup": 314.5439,
+          "cierre": 312.8822,
+          "fecha": "2026-07-08",
+          "media": 295.1535
+        },
+        {
+          "banda_inf": 275.2508,
+          "banda_sup": 317.619,
+          "cierre": 315.7076,
+          "fecha": "2026-07-09",
+          "media": 296.4349
+        },
+        {
+          "banda_inf": 275.1479,
+          "banda_sup": 320.0921,
+          "cierre": 314.8091,
+          "fecha": "2026-07-10",
+          "media": 297.62
+        },
+        {
+          "banda_inf": 274.7725,
+          "banda_sup": 322.632,
+          "cierre": 316.7959,
+          "fecha": "2026-07-13",
+          "media": 298.7022
+        },
+        {
+          "banda_inf": 275.3297,
+          "banda_sup": 324.4439,
+          "cierre": 314.3498,
+          "fecha": "2026-07-14",
+          "media": 299.8868
+        },
+        {
+          "banda_inf": 274.2906,
+          "banda_sup": 328.586,
+          "cierre": 326.9694,
+          "fecha": "2026-07-15",
+          "media": 301.4383
+        },
+        {
+          "banda_inf": 272.8095,
+          "banda_sup": 333.4636,
+          "cierre": 332.72,
+          "fecha": "2026-07-16",
+          "media": 303.1365
+        },
+        {
+          "banda_inf": 272.2435,
+          "banda_sup": 337.8025,
+          "cierre": 333.1992,
+          "fecha": "2026-07-17",
+          "media": 305.023
+        },
+        {
+          "banda_inf": 272.632,
+          "banda_sup": 340.2673,
+          "cierre": 326.0608,
+          "fecha": "2026-07-20",
+          "media": 306.4496
+        },
+        {
+          "banda_inf": 273.3321,
+          "banda_sup": 342.6352,
+          "cierre": 327.209,
+          "fecha": "2026-07-21",
+          "media": 307.9837
+        },
+        {
+          "banda_inf": 274.7601,
+          "banda_sup": 344.3611,
+          "cierre": 325.362,
+          "fecha": "2026-07-22",
+          "media": 309.5606
+        },
+        {
+          "banda_inf": 276.7492,
+          "banda_sup": 345.2254,
+          "cierre": 321.1388,
+          "fecha": "2026-07-23",
+          "media": 310.9873
+        },
+        {
+          "banda_inf": 282.7639,
+          "banda_sup": 344.9883,
+          "cierre": 332.4804,
+          "fecha": "2026-07-24",
+          "media": 313.8761
+        },
+        {
+          "banda_inf": 287.3009,
+          "banda_sup": 345.7557,
+          "cierre": 336.3641,
+          "fecha": "2026-07-27",
+          "media": 316.5283
+        },
+        {
+          "banda_inf": 293.4082,
+          "banda_sup": 345.4729,
+          "cierre": 339.529,
+          "fecha": "2026-07-28",
+          "media": 319.4406
+        },
+        {
+          "banda_inf": 298.7801,
+          "banda_sup": 344.9762,
+          "cierre": 337.642,
+          "fecha": "2026-07-29",
+          "media": 321.8781
+        },
+        {
+          "banda_inf": 304.1793,
+          "banda_sup": 343.4756,
+          "cierre": 332.8897,
+          "fecha": "2026-07-30",
+          "media": 323.8274
+        },
+        {
+          "banda_inf": 304.2376,
+          "banda_sup": 343.4452,
+          "cierre": 308.4095,
+          "fecha": "2026-07-31",
+          "media": 323.8414
+        },
+        {
+          "banda_inf": 302.3182,
+          "banda_sup": 344.4422,
+          "cierre": 302.9284,
+          "fecha": "2026-08-03",
+          "media": 323.3802
+        },
+        {
+          "banda_inf": 302.0871,
+          "banda_sup": 344.5454,
+          "cierre": 308.8787,
+          "fecha": "2026-08-04",
+          "media": 323.3163
+        },
+        {
+          "banda_inf": 301.7094,
+          "banda_sup": 344.6846,
+          "cierre": 310.4961,
+          "fecha": "2026-08-05",
+          "media": 323.197
+        },
+        {
+          "banda_inf": 301.1925,
+          "banda_sup": 344.821,
+          "cierre": 311.9038,
+          "fecha": "2026-08-06",
+          "media": 323.0068
+        },
+        {
+          "banda_inf": 300.9273,
+          "banda_sup": 344.8876,
+          "cierre": 312.8223,
+          "fecha": "2026-08-07",
+          "media": 322.9074
+        },
+        {
+          "banda_inf": 299.6835,
+          "banda_sup": 345.2544,
+          "cierre": 308.026,
+          "fecha": "2026-08-10",
+          "media": 322.469
+        },
+        {
+          "banda_inf": 298.1451,
+          "banda_sup": 345.8257,
+          "cierre": 304.6785,
+          "fecha": "2026-08-11",
+          "media": 321.9854
+        },
+        {
+          "banda_inf": 295.5013,
+          "banda_sup": 345.9745,
+          "cierre": 302.0205,
+          "fecha": "2026-08-12",
+          "media": 320.7379
+        },
+        {
+          "banda_inf": 293.8609,
+          "banda_sup": 344.8458,
+          "cierre": 305.0282,
+          "fecha": "2026-08-13",
+          "media": 319.3533
+        },
+        {
+          "banda_inf": 292.6553,
+          "banda_sup": 343.3013,
+          "cierre": 305.6977,
+          "fecha": "2026-08-14",
+          "media": 317.9783
+        },
+        {
+          "banda_inf": 291.3354,
+          "banda_sup": 342.5509,
+          "cierre": 305.358,
+          "fecha": "2026-08-17",
+          "media": 316.9431
+        },
+        {
+          "banda_inf": 290.7373,
+          "banda_sup": 341.4075,
+          "cierre": 309.7946,
+          "fecha": "2026-08-18",
+          "media": 316.0724
+        },
+        {
+          "banda_inf": 290.656,
+          "banda_sup": 340.6116,
+          "cierre": 316.5894,
+          "fecha": "2026-08-19",
+          "media": 315.6338
+        },
+        {
+          "banda_inf": 290.2103,
+          "banda_sup": 340.0497,
+          "cierre": 311.0636,
+          "fecha": "2026-08-20",
+          "media": 315.13
+        },
+        {
+          "banda_inf": 290.2434,
+          "banda_sup": 337.6801,
+          "cierre": 309.1151,
+          "fecha": "2026-08-21",
+          "media": 313.9618
+        },
+        {
+          "banda_inf": 291.2416,
+          "banda_sup": 334.056,
+          "cierre": 310.1044,
+          "fecha": "2026-08-24",
+          "media": 312.6488
+        },
+        {
+          "banda_inf": 293.645,
+          "banda_sup": 328.6662,
+          "cierre": 309.6647,
+          "fecha": "2026-08-25",
+          "media": 311.1556
+        },
+        {
+          "banda_inf": 297.2379,
+          "banda_sup": 322.6302,
+          "cierre": 313.212,
+          "fecha": "2026-08-26",
+          "media": 309.9341
+        },
+        {
+          "banda_inf": 301.507,
+          "banda_sup": 316.5063,
+          "cierre": 314.3412,
+          "fecha": "2026-08-27",
+          "media": 309.0066
+        },
+        {
+          "banda_inf": 300.7957,
+          "banda_sup": 318.3223,
+          "cierre": 319.4573,
+          "fecha": "2026-08-28",
+          "media": 309.559
+        },
+        {
+          "banda_inf": 301.5211,
+          "banda_sup": 318.965,
+          "cierre": 316.6094,
+          "fecha": "2026-08-31",
+          "media": 310.2431
+        },
+        {
+          "banda_inf": 300.2727,
+          "banda_sup": 321.8139,
+          "cierre": 324.8831,
+          "fecha": "2026-09-01",
+          "media": 311.0433
+        },
+        {
+          "banda_inf": 299.4538,
+          "banda_sup": 324.0545,
+          "cierre": 324.7133,
+          "fecha": "2026-09-02",
+          "media": 311.7542
+        },
+        {
+          "banda_inf": 298.3709,
+          "banda_sup": 326.7431,
+          "cierre": 327.9608,
+          "fecha": "2026-09-03",
+          "media": 312.557
+        },
+        {
+          "banda_inf": 298.3751,
+          "banda_sup": 327.4294,
+          "cierre": 319.7271,
+          "fecha": "2026-09-04",
+          "media": 312.9022
+        },
+        {
+          "banda_inf": 298.8936,
+          "banda_sup": 327.7063,
+          "cierre": 315.9799,
+          "fecha": "2026-09-08",
+          "media": 313.2999
+        },
+        {
+          "banda_inf": 299.956,
+          "banda_sup": 327.6861,
+          "cierre": 315.1006,
+          "fecha": "2026-09-09",
+          "media": 313.821
+        },
+        {
+          "banda_inf": 301.2616,
+          "banda_sup": 328.8107,
+          "cierre": 326.3221,
+          "fecha": "2026-09-10",
+          "media": 315.0361
+        },
+        {
+          "banda_inf": 301.5499,
+          "banda_sup": 331.2213,
+          "cierre": 332.0177,
+          "fecha": "2026-09-11",
+          "media": 316.3856
+        },
+        {
+          "banda_inf": 302.123,
+          "banda_sup": 333.3612,
+          "cierre": 332.8271,
+          "fecha": "2026-09-14",
+          "media": 317.7421
+        },
+        {
+          "banda_inf": 303.463,
+          "banda_sup": 334.5942,
+          "cierre": 331.0884,
+          "fecha": "2026-09-15",
+          "media": 319.0286
+        },
+        {
+          "banda_inf": 304.1872,
+          "banda_sup": 336.1063,
+          "cierre": 332.1576,
+          "fecha": "2026-09-16",
+          "media": 320.1467
+        },
+        {
+          "banda_inf": 303.7416,
+          "banda_sup": 338.5674,
+          "cierre": 336.7441,
+          "fecha": "2026-09-17",
+          "media": 321.1545
+        },
+        {
+          "banda_inf": 304.5058,
+          "banda_sup": 340.2843,
+          "cierre": 335.8748,
+          "fecha": "2026-09-18",
+          "media": 322.395
+        },
+        {
+          "banda_inf": 305.7286,
+          "banda_sup": 342.0222,
+          "cierre": 338.7227,
+          "fec
+... (recortado a 12000 caracteres; el artefacto completo está en data_real/t15/15_series_tiempo.json)

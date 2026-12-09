@@ -1,0 +1,579 @@
+M4 · clustering de carteras
+Script    : py/m4_carteras.py
+Artefacto : data_real/t15/13_clustering_carteras.json
+Ejecutado : 2026-12-08 08:49 (America/Lima)
+Semilla   : 2026
+----------------------------------------------------------------------
+{
+  "carteras": {
+    "Agresivo": {
+      "DR": 1.4939154252129019,
+      "ENC": 2.688058606263444,
+      "activos": 26,
+      "cofenetica": 0.8703998100999543,
+      "corr_media_pond": 0.341687177986883,
+      "detalle_grupos": [
+        [
+          "B",
+          "BHP",
+          "BVN",
+          "EPU",
+          "FSM",
+          "SCCO",
+          "XLB",
+          "XLI"
+        ],
+        [
+          "AMZN",
+          "GOOGL",
+          "META",
+          "XLC",
+          "XLY"
+        ],
+        [
+          "NVDA",
+          "QQQ",
+          "SPY",
+          "TSLA",
+          "XLK"
+        ],
+        [
+          "XLP",
+          "XLV"
+        ],
+        [
+          "XLRE",
+          "XLU"
+        ],
+        [
+          "AAPL"
+        ],
+        [
+          "MSFT"
+        ],
+        [
+          "XLE"
+        ],
+        [
+          "XLF"
+        ]
+      ],
+      "grupos": 9,
+      "origen": "08_portafolios",
+      "peso_2_mayores": 0.8168944761623662,
+      "peso_mayor_grupo": 0.5142007085969715,
+      "pesos_usados": {
+        "AAPL": 0.020358,
+        "AMZN": 0.15486,
+        "B": 0.000185,
+        "BHP": 6.1e-05,
+        "BVN": 0.016917,
+        "EPU": 0.066272,
+        "FSM": 0.02461,
+        "GOOGL": 0.23991,
+        "META": 0.118958,
+        "MSFT": 0.034396,
+        "NVDA": 0.247471,
+        "QQQ": 0.000185,
+        "SCCO": 0.000185,
+        "SPY": 0.041967,
+        "TSLA": 0.012325,
+        "XLB": 0.010794,
+        "XLC": 6.1e-05,
+        "XLE": 0.007831,
+        "XLF": 0.000185,
+        "XLI": 0.000688,
+        "XLK": 0.000747,
+        "XLP": 6.6e-05,
+        "XLRE": 0.00019,
+        "XLU": 0.000185,
+        "XLV": 0.000185,
+        "XLY": 0.000412
+      },
+      "silueta": 0.27933283165118244,
+      "volatilidad_anual_pct": 26.504766227519777
+    },
+    "Conservador": {
+      "DR": 2.3428331655055232,
+      "ENC": 5.833465562236304,
+      "activos": 15,
+      "cofenetica": 0.8314659486167119,
+      "corr_media_pond": 0.13056424591941762,
+      "detalle_grupos": [
+        [
+          "NVDA",
+          "QQQ",
+          "SPY",
+          "XLB",
+          "XLI"
+        ],
+        [
+          "AMZN",
+          "GOOGL",
+          "XLC"
+        ],
+        [
+          "XLP",
+          "XLV"
+        ],
+        [
+          "XLRE",
+          "XLU"
+        ],
+        [
+          "AAPL"
+        ],
+        [
+          "MSFT"
+        ],
+        [
+          "XLE"
+        ]
+      ],
+      "grupos": 7,
+      "origen": "08_portafolios",
+      "peso_2_mayores": 0.41927790863558073,
+      "peso_mayor_grupo": 0.2155039292637845,
+      "pesos_usados": {
+        "AAPL": 0.057295,
+        "AMZN": 0.008107,
+        "GOOGL": 0.060334,
+        "MSFT": 0.062121,
+        "NVDA": 0.006462,
+        "QQQ": 0.00707,
+        "SPY": 0.070763,
+        "XLB": 0.040785,
+        "XLC": 0.025713,
+        "XLE": 0.188667,
+        "XLI": 0.053406,
+        "XLP": 0.148668,
+        "XLRE": 0.046153,
+        "XLU": 0.169351,
+        "XLV": 0.055106
+      },
+      "silueta": 0.23099049603180782,
+      "volatilidad_anual_pct": 9.205777611132932
+    },
+    "Markowitz (máx. Sharpe)": {
+      "DR": 2.026782422458433,
+      "ENC": 5.208020851346823,
+      "activos": 26,
+      "cofenetica": 0.8703998100999543,
+      "corr_media_pond": 0.08035286104830658,
+      "detalle_grupos": [
+        [
+          "B",
+          "BHP",
+          "BVN",
+          "EPU",
+          "FSM",
+          "SCCO",
+          "XLB",
+          "XLI"
+        ],
+        [
+          "AMZN",
+          "GOOGL",
+          "META",
+          "XLC",
+          "XLY"
+        ],
+        [
+          "NVDA",
+          "QQQ",
+          "SPY",
+          "TSLA",
+          "XLK"
+        ],
+        [
+          "XLP",
+          "XLV"
+        ],
+        [
+          "XLRE",
+          "XLU"
+        ],
+        [
+          "AAPL"
+        ],
+        [
+          "MSFT"
+        ],
+        [
+          "XLE"
+        ],
+        [
+          "XLF"
+        ]
+      ],
+      "grupos": 9,
+      "origen": "07_markowitz",
+      "peso_2_mayores": 0.518065749228,
+      "peso_mayor_grupo": 0.316796119527,
+      "pesos_usados": {
+        "AAPL": 0.103939,
+        "AMZN": 0.025518,
+        "B": 0.0,
+        "BHP": 0.0,
+        "BVN": 0.0,
+        "EPU": 0.053623,
+        "FSM": 0.0,
+        "GOOGL": 0.229156,
+        "META": 0.062122,
+        "MSFT": 0.062897,
+        "NVDA": 0.096336,
+        "QQQ": 0.0,
+        "SCCO": 0.0,
+        "SPY": 0.0,
+        "TSLA": 0.0,
+        "XLB": 1e-06,
+        "XLC": 0.0,
+        "XLE": 0.20127,
+        "XLF": 0.0,
+        "XLI": 0.095593,
+        "XLK": 0.0,
+        "XLP": 0.0,
+        "XLRE": 0.0,
+        "XLU": 0.069544,
+        "XLV": 0.0,
+        "XLY": 0.0
+      },
+      "silueta": 0.27933283165118244,
+      "volatilidad_anual_pct": 15.243620231456855
+    },
+    "Moderado": {
+      "DR": 1.953614845115262,
+      "ENC": 5.558566683395727,
+      "activos": 13,
+      "cofenetica": 0.9006736281495504,
+      "corr_media_pond": 0.11974006143463434,
+      "detalle_grupos": [
+        [
+          "NVDA",
+          "QQQ",
+          "SPY",
+          "XLI"
+        ],
+        [
+          "AMZN",
+          "GOOGL"
+        ],
+        [
+          "EPU",
+          "XLB"
+        ],
+        [
+          "AAPL"
+        ],
+        [
+          "META"
+        ],
+        [
+          "MSFT"
+        ],
+        [
+          "XLE"
+        ],
+        [
+          "XLU"
+        ]
+      ],
+      "grupos": 8,
+      "origen": "08_portafolios",
+      "peso_2_mayores": 0.4933074632870134,
+      "peso_mayor_grupo": 0.24895109036050211,
+      "pesos_usados": {
+        "AAPL": 0.073397,
+        "AMZN": 0.051612,
+        "EPU": 0.025183,
+        "GOOGL": 0.192744,
+        "META": 0.048565,
+        "MSFT": 0.045155,
+        "NVDA": 0.130373,
+        "QQQ": 0.005594,
+        "SPY": 0.059297,
+        "XLB": 0.015408,
+        "XLE": 0.181801,
+        "XLI": 0.053687,
+        "XLU": 0.117182
+      },
+      "silueta": 0.21693426572474317,
+      "volatilidad_anual_pct": 15.525926161487213
+    },
+    "Pesos iguales (26)": {
+      "DR": 1.708827802281959,
+      "ENC": 5.365079365079365,
+      "activos": 26,
+      "cofenetica": 0.8703998100999543,
+      "corr_media_pond": 0.29518254431876917,
+      "detalle_grupos": [
+        [
+          "B",
+          "BHP",
+          "BVN",
+          "EPU",
+          "FSM",
+          "SCCO",
+          "XLB",
+          "XLI"
+        ],
+        [
+          "AMZN",
+          "GOOGL",
+          "META",
+          "XLC",
+          "XLY"
+        ],
+        [
+          "NVDA",
+          "QQQ",
+          "SPY",
+          "TSLA",
+          "XLK"
+        ],
+        [
+          "XLP",
+          "XLV"
+        ],
+        [
+          "XLRE",
+          "XLU"
+        ],
+        [
+          "AAPL"
+        ],
+        [
+          "MSFT"
+        ],
+        [
+          "XLE"
+        ],
+        [
+          "XLF"
+        ]
+      ],
+      "grupos": 9,
+      "origen": "pesos_iguales",
+      "peso_2_mayores": 0.5,
+      "peso_mayor_grupo": 0.3076923076923077,
+      "pesos_usados": {
+        "AAPL": 0.038462,
+        "AMZN": 0.038462,
+        "B": 0.038462,
+        "BHP": 0.038462,
+        "BVN": 0.038462,
+        "EPU": 0.038462,
+        "FSM": 0.038462,
+        "GOOGL": 0.038462,
+        "META": 0.038462,
+        "MSFT": 0.038462,
+        "NVDA": 0.038462,
+        "QQQ": 0.038462,
+        "SCCO": 0.038462,
+        "SPY": 0.038462,
+        "TSLA": 0.038462,
+        "XLB": 0.038462,
+        "XLC": 0.038462,
+        "XLE": 0.038462,
+        "XLF": 0.038462,
+        "XLI": 0.038462,
+        "XLK": 0.038462,
+        "XLP": 0.038462,
+        "XLRE": 0.038462,
+        "XLU": 0.038462,
+        "XLV": 0.038462,
+        "XLY": 0.038462
+      },
+      "silueta": 0.27933283165118244,
+      "volatilidad_anual_pct": 18.28021032556015
+    }
+  },
+  "comparacion": [
+    {
+      "DR": 2.3428,
+      "ENC": 5.8335,
+      "cartera": "Conservador",
+      "peso_2_mayores": 0.4193,
+      "volatilidad_anual_pct": 9.2058
+    },
+    {
+      "DR": 1.9536,
+      "ENC": 5.5586,
+      "cartera": "Moderado",
+      "peso_2_mayores": 0.4933,
+      "volatilidad_anual_pct": 15.5259
+    },
+    {
+      "DR": 1.7088,
+      "ENC": 5.3651,
+      "cartera": "Pesos iguales (26)",
+      "peso_2_mayores": 0.5,
+      "volatilidad_anual_pct": 18.2802
+    },
+    {
+      "DR": 2.0268,
+      "ENC": 5.208,
+      "cartera": "Markowitz (máx. Sharpe)",
+      "peso_2_mayores": 0.5181,
+      "volatilidad_anual_pct": 15.2436
+    },
+    {
+      "DR": 1.4939,
+      "ENC": 2.6881,
+      "cartera": "Agresivo",
+      "peso_2_mayores": 0.8169,
+      "volatilidad_anual_pct": 26.5048
+    }
+  ],
+  "contrato": {
+    "corte": 0.5,
+    "cortes_probados": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "distancia": "1 - correlación",
+    "enlace": "average",
+    "entrada": "04_matriz_correlacion_covarianza.json, 08_portafolios_3_niveles_riesgo.json y 07_optimizador_markowitz_nsga.json",
+    "quinta_cartera": "pesos iguales sobre los 26 activos",
+    "tolerancia": 1e-06
+  },
+  "descripcion": "Clustering de carteras por distancia de correlación y métricas de diversificación.",
+  "fecha": "2026-12-08",
+  "lectura": [
+    "ENC es el número efectivo de grupos: 1 / suma(peso_grupo^2); más alto no siempre es mejor si la cartera no cambia.",
+    "El peso de los 2 mayores grupos muestra la concentración que el número de grupos esconde.",
+    "DR compara la volatilidad ponderada de los activos con la volatilidad de la cartera; mayor DR, más diversificación descriptiva.",
+    "La cofenética valida el árbol, no la decisión; una silueta baja advierte grupos poco separados."
+  ],
+  "modo": "real",
+  "quinta_cartera": {
+    "grupos": [
+      [
+        "B",
+        "BHP",
+        "BVN",
+        "EPU",
+        "FSM",
+        "SCCO",
+        "XLB",
+        "XLI"
+      ],
+      [
+        "AMZN",
+        "GOOGL",
+        "META",
+        "XLC",
+        "XLY"
+      ],
+      [
+        "NVDA",
+        "QQQ",
+        "SPY",
+        "TSLA",
+        "XLK"
+      ],
+      [
+        "XLP",
+        "XLV"
+      ],
+      [
+        "XLRE",
+        "XLU"
+      ],
+      [
+        "AAPL"
+      ],
+      [
+        "MSFT"
+      ],
+      [
+        "XLE"
+      ],
+      [
+        "XLF"
+      ]
+    ],
+    "metricas": {
+      "DR": 1.708827802281959,
+      "ENC": 5.365079365079365,
+      "activos": 26,
+      "cofenetica": 0.8703998100999543,
+      "corr_media_pond": 0.29518254431876917,
+      "grupos": 9,
+      "origen": "pesos_iguales",
+      "peso_2_mayores": 0.5,
+      "peso_mayor_grupo": 0.3076923076923077,
+      "silueta": 0.27933283165118244,
+      "volatilidad_anual_pct": 18.28021032556015
+    },
+    "nombre": "Pesos iguales (26)"
+  },
+  "sensibilidad_corte": [
+    {
+      "DR": 2.3428,
+      "ENC": 8.7204,
+      "cartera": "Conservador",
+      "corte": 0.3,
+      "grupos": 13,
+      "peso_2_mayores": 0.358,
+      "peso_mayor_grupo": 0.1887
+    },
+    {
+      "DR": 2.3428,
+      "ENC": 5.8335,
+      "cartera": "Conservador",
+      "corte": 0.5,
+      "grupos": 7,
+      "peso_2_mayores": 0.4193,
+      "peso_mayor_grupo": 0.2155
+    },
+    {
+      "DR": 2.3428,
+      "ENC": 3.4146,
+      "cartera": "Conservador",
+      "corte": 0.7,
+      "grupos": 5,
+      "peso_2_mayores": 0.6919,
+      "peso_mayor_grupo": 0.4193
+    },
+    {
+      "DR": 1.9536,
+      "ENC": 7.2325,
+      "cartera": "Moderado",
+      "corte": 0.3,
+      "grupos": 11,
+      "peso_2_mayores": 0.388,
+      "peso_mayor_grupo": 0.1953
+    },
+    {
+      "DR": 1.9536,
+      "ENC": 5.5586,
+      "cartera": "Moderado",
+      "corte": 0.5,
+      "grupos": 8,
+      "peso_2_mayores": 0.4933,
+      "peso_mayor_grupo": 0.249
+    },
+    {
+      "DR": 1.9536,
+      "ENC": 2.5415,
+      "cartera": "Moderado",
+      "corte": 0.7,
+      "grupos": 5,
+      "peso_2_mayores": 0.7643,
+      "peso_mayor_grupo": 0.5825
+    },
+    {
+      "DR": 1.4939,
+      "ENC": 5.1607,
+      "cartera": "Agresivo",
+      "corte": 0.3,
+      "grupos": 17,
+      "peso_2_mayores": 0.5303,
+      "peso_mayor_grupo": 0.2904
+    },
+    {
+      "DR": 1.4939,
+      "ENC": 
+... (recortado a 12000 caracteres; el artefacto completo está en data_real/t15/13_clustering_carteras.json)

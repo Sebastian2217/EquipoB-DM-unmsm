@@ -1,0 +1,107 @@
+T14 · interpretabilidad
+Script    : py/t14_interpretabilidad.py
+Artefacto : data_real/t15/17_interpretabilidad.json
+Ejecutado : 2026-12-08 08:49 (America/Lima)
+Semilla   : 2026
+----------------------------------------------------------------------
+{
+  "coeficientes": [
+    {
+      "caracteristica": "ret_5",
+      "coeficiente": -0.041728760741447844,
+      "importancia_permutacion": -0.00019072594020980716,
+      "importancia_sd": 0.0014972357370906255,
+      "razon_momios": 0.9591298989763819
+    },
+    {
+      "caracteristica": "ret_20",
+      "coeficiente": -0.023286537253708873,
+      "importancia_permutacion": 0.002884773345196662,
+      "importancia_sd": 0.001217975056278285,
+      "razon_momios": 0.9769825017795754
+    },
+    {
+      "caracteristica": "ret_60",
+      "coeficiente": -0.06854581508348792,
+      "importancia_permutacion": 0.013069693406828425,
+      "importancia_sd": 0.002855917785108558,
+      "razon_momios": 0.9337506792581992
+    },
+    {
+      "caracteristica": "vol_20",
+      "coeficiente": -0.05628920840455267,
+      "importancia_permutacion": 0.0001687130496246747,
+      "importancia_sd": 0.0018786329072230158,
+      "razon_momios": 0.9452657175648079
+    },
+    {
+      "caracteristica": "vol_60",
+      "coeficiente": 0.11730124325372301,
+      "importancia_permutacion": -0.010283583957763066,
+      "importancia_sd": 0.0017507012008863736,
+      "razon_momios": 1.124458114095745
+    },
+    {
+      "caracteristica": "volumen_ratio",
+      "coeficiente": -0.009581439309667997,
+      "importancia_permutacion": -0.0008183510250774573,
+      "importancia_sd": 0.0003044115918955164,
+      "razon_momios": 0.9904643164280721
+    },
+    {
+      "caracteristica": "rsi_14",
+      "coeficiente": -0.0335500351143114,
+      "importancia_permutacion": -3.175717151179258e-05,
+      "importancia_sd": 0.000867181219634964,
+      "razon_momios": 0.9670065257388709
+    },
+    {
+      "caracteristica": "drawdown_60",
+      "coeficiente": 0.13854093680504226,
+      "importancia_permutacion": -0.015561958048245183,
+      "importancia_sd": 0.0024777155182620298,
+      "razon_momios": 1.14859670048697
+    }
+  ],
+  "descripcion": "Clasificador de tendencia a 30 sesiones con interpretación global.",
+  "fecha": "2026-12-08",
+  "lectura": [
+    "La razón de momios es por una desviación estándar de la característica, no por una unidad cruda.",
+    "Una importancia cercana a cero (o negativa) significa que esa característica no ayuda a ordenar el test.",
+    "El modelo es global y explicativo; no sustituye la validación prospectiva ni una decisión de inversión."
+  ],
+  "metodo": {
+    "division": "cronológica 70/30 por fecha",
+    "fecha_corte": "2021-10-29",
+    "horizonte_sesiones": 30,
+    "modelo": "regresión logística estandarizada",
+    "semilla": 2026,
+    "sin_mirar_el_futuro": "características hasta t; etiqueta c[t+30] > c[t]",
+    "ventana_caracteristicas": 60
+  },
+  "metricas": {
+    "auc": 0.49652508750282887,
+    "exactitud": 0.5776609481645453,
+    "exactitud_balanceada": 0.49978609859840467
+  },
+  "modo": "real",
+  "muestra": {
+    "filas": 104067,
+    "tasa_sube_test": 0.5779991391502183,
+    "test": 32526,
+    "tickers": 26,
+    "train": 71541
+  },
+  "referencia_ingenuas": {
+    "momento_20_positivo": {
+      "auc": 0.4804245979830171,
+      "exactitud": 0.4967718133185759,
+      "exactitud_balanceada": 0.4844658568456819
+    },
+    "siempre_sube": {
+      "auc": 0.5,
+      "exactitud": 0.5779991391502183,
+      "exactitud_balanceada": 0.5
+    }
+  }
+}

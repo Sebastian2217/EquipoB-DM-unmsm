@@ -17,8 +17,8 @@ INFORME = BASE / "docs" / "informe"
 MD = INFORME / "T15-informe.md"
 FIG = INFORME / "figuras"
 PLANTILLA = INFORME / "plantilla.docx"
-DOCX = INFORME / "TG15_Informe_GrupoB.docx"
-PDF = INFORME / "TG15_Informe_GrupoB.pdf"
+DOCX = INFORME / "TG15_GrupoB_Informe.docx"
+PDF = INFORME / "TG15_GrupoB_Informe.pdf"
 FECHA = "8 de diciembre de 2026"
 
 # ───────────────────────── Lectura del Markdown ─────────────────────────

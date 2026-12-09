@@ -1,0 +1,506 @@
+M2 · sentimiento, quinto motor y señal de texto
+Script    : py/m2_sentimiento.py
+Artefacto : data_real/t15/12_senal_texto.json
+Ejecutado : 2026-12-08 08:46 (America/Lima)
+Semilla   : 2026
+----------------------------------------------------------------------
+{
+  "ablacion": {
+    "auc_con_palabras": 0.533991,
+    "auc_sin_palabras": 0.597295,
+    "delta_auc": 0.063304,
+    "lectura": "si el AUC no baja, el modelo no depende de reconocer el activo; si baja, parte de la señal era el nombre.",
+    "metodo": "se retiran ticker y palabras del nombre del activo del texto y se repite el entrenamiento y la prueba",
+    "n_test": 166,
+    "n_train": 385,
+    "palabras_retiradas": "ticker, $ticker y palabras del nombre (p. ej. Apple, Microsoft)"
+  },
+  "activos": {
+    "AAPL": {
+      "confianza": "media",
+      "n_docs": 70,
+      "n_fuentes": 4,
+      "prob_k3": 0.60633,
+      "prob_k30": 0.577621,
+      "prob_media_sin_encoger": 0.610887,
+      "prob_texto": 0.597026,
+      "senal": "SUBE"
+    },
+    "AMZN": {
+      "confianza": "media",
+      "n_docs": 69,
+      "n_fuentes": 5,
+      "prob_k3": 0.650743,
+      "prob_k30": 0.609631,
+      "prob_media_sin_encoger": 0.657297,
+      "prob_texto": 0.637386,
+      "senal": "SUBE"
+    },
+    "B": {
+      "confianza": "media",
+      "n_docs": 55,
+      "n_fuentes": 3,
+      "prob_k3": 0.688626,
+      "prob_k30": 0.62871,
+      "prob_media_sin_encoger": 0.698915,
+      "prob_texto": 0.668313,
+      "senal": "SUBE"
+    },
+    "BHP": {
+      "confianza": "media",
+      "n_docs": 52,
+      "n_fuentes": 3,
+      "prob_k3": 0.678766,
+      "prob_k30": 0.619904,
+      "prob_media_sin_encoger": 0.68908,
+      "prob_texto": 0.658583,
+      "senal": "SUBE"
+    },
+    "BVN": {
+      "confianza": "media",
+      "n_docs": 42,
+      "n_fuentes": 2,
+      "prob_k3": 0.677205,
+      "prob_k30": 0.610753,
+      "prob_media_sin_encoger": 0.689863,
+      "prob_texto": 0.653351,
+      "senal": "SUBE"
+    },
+    "EPU": {
+      "confianza": "media",
+      "n_docs": 35,
+      "n_fuentes": 3,
+      "prob_k3": 0.610407,
+      "prob_k30": 0.564546,
+      "prob_media_sin_encoger": 0.619871,
+      "prob_texto": 0.593233,
+      "senal": "SUBE"
+    },
+    "FSM": {
+      "confianza": "media",
+      "n_docs": 53,
+      "n_fuentes": 3,
+      "prob_k3": 0.67535,
+      "prob_k30": 0.618309,
+      "prob_media_sin_encoger": 0.685276,
+      "prob_texto": 0.655867,
+      "senal": "SUBE"
+    },
+    "GOOGL": {
+      "confianza": "media",
+      "n_docs": 67,
+      "n_fuentes": 4,
+      "prob_k3": 0.61653,
+      "prob_k30": 0.584094,
+      "prob_media_sin_encoger": 0.621748,
+      "prob_texto": 0.605937,
+      "senal": "SUBE"
+    },
+    "META": {
+      "confianza": "media",
+      "n_docs": 72,
+      "n_fuentes": 4,
+      "prob_k3": 0.58206,
+      "prob_k30": 0.560338,
+      "prob_media_sin_encoger": 0.585479,
+      "prob_texto": 0.575055,
+      "senal": "SUBE"
+    },
+    "MSFT": {
+      "confianza": "media",
+      "n_docs": 45,
+      "n_fuentes": 3,
+      "prob_k3": 0.629804,
+      "prob_k30": 0.583075,
+      "prob_media_sin_encoger": 0.638458,
+      "prob_texto": 0.613284,
+      "senal": "SUBE"
+    },
+    "NVDA": {
+      "confianza": "alta",
+      "n_docs": 103,
+      "n_fuentes": 9,
+      "prob_k3": 0.631236,
+      "prob_k30": 0.604594,
+      "prob_media_sin_encoger": 0.635059,
+      "prob_texto": 0.623107,
+      "senal": "SUBE"
+    },
+    "QQQ": {
+      "confianza": "media",
+      "n_docs": 56,
+      "n_fuentes": 5,
+      "prob_k3": 0.617624,
+      "prob_k30": 0.580696,
+      "prob_media_sin_encoger": 0.623925,
+      "prob_texto": 0.605149,
+      "senal": "SUBE"
+    },
+    "SCCO": {
+      "confianza": "media",
+      "n_docs": 50,
+      "n_fuentes": 3,
+      "prob_k3": 0.709398,
+      "prob_k30": 0.638726,
+      "prob_media_sin_encoger": 0.721961,
+      "prob_texto": 0.684968,
+      "senal": "SUBE"
+    },
+    "SPY": {
+      "confianza": "media",
+      "n_docs": 55,
+      "n_fuentes": 5,
+      "prob_k3": 0.632252,
+      "prob_k30": 0.590242,
+      "prob_media_sin_encoger": 0.639465,
+      "prob_texto": 0.618009,
+      "senal": "SUBE"
+    },
+    "TSLA": {
+      "confianza": "alta",
+      "n_docs": 80,
+      "n_fuentes": 7,
+      "prob_k3": 0.633929,
+      "prob_k30": 0.601055,
+      "prob_media_sin_encoger": 0.638951,
+      "prob_texto": 0.623512,
+      "senal": "SUBE"
+    },
+    "XLB": {
+      "confianza": "media",
+      "n_docs": 50,
+      "n_fuentes": 3,
+      "prob_k3": 0.654808,
+      "prob_k30": 0.60256,
+      "prob_media_sin_encoger": 0.664097,
+      "prob_texto": 0.636747,
+      "senal": "SUBE"
+    },
+    "XLC": {
+      "confianza": "media",
+      "n_docs": 38,
+      "n_fuentes": 3,
+      "prob_k3": 0.635445,
+      "prob_k30": 0.581665,
+      "prob_media_sin_encoger": 0.646138,
+      "prob_texto": 0.615693,
+      "senal": "SUBE"
+    },
+    "XLE": {
+      "confianza": "media",
+      "n_docs": 49,
+      "n_fuentes": 3,
+      "prob_k3": 0.645185,
+      "prob_k30": 0.595565,
+      "prob_media_sin_encoger": 0.654074,
+      "prob_texto": 0.62796,
+      "senal": "SUBE"
+    },
+    "XLF": {
+      "confianza": "media",
+      "n_docs": 39,
+      "n_fuentes": 3,
+      "prob_k3": 0.598692,
+      "prob_k30": 0.560073,
+      "prob_media_sin_encoger": 0.606284,
+      "prob_texto": 0.584593,
+      "senal": "SUBE"
+    },
+    "XLI": {
+      "confianza": "media",
+      "n_docs": 49,
+      "n_fuentes": 3,
+      "prob_k3": 0.646146,
+      "prob_k30": 0.596197,
+      "prob_media_sin_encoger": 0.655093,
+      "prob_texto": 0.628806,
+      "senal": "SUBE"
+    },
+    "XLK": {
+      "confianza": "media",
+      "n_docs": 45,
+      "n_fuentes": 3,
+      "prob_k3": 0.625387,
+      "prob_k30": 0.580248,
+      "prob_media_sin_encoger": 0.633746,
+      "prob_texto": 0.609429,
+      "senal": "SUBE"
+    },
+    "XLP": {
+      "confianza": "media",
+      "n_docs": 48,
+      "n_fuentes": 3,
+      "prob_k3": 0.604673,
+      "prob_k30": 0.56844,
+      "prob_media_sin_encoger": 0.611215,
+      "prob_texto": 0.59204,
+      "senal": "SUBE"
+    },
+    "XLRE": {
+      "confianza": "media",
+      "n_docs": 37,
+      "n_fuentes": 3,
+      "prob_k3": 0.65298,
+      "prob_k30": 0.591331,
+      "prob_media_sin_encoger": 0.665383,
+      "prob_texto": 0.630195,
+      "senal": "SUBE"
+    },
+    "XLU": {
+      "confianza": "media",
+      "n_docs": 42,
+      "n_fuentes": 3,
+      "prob_k3": 0.672689,
+      "prob_k30": 0.607931,
+      "prob_media_sin_encoger": 0.685024,
+      "prob_texto": 0.649442,
+      "senal": "SUBE"
+    },
+    "XLV": {
+      "confianza": "media",
+      "n_docs": 53,
+      "n_fuentes": 3,
+      "prob_k3": 0.638072,
+      "prob_k30": 0.593157,
+      "prob_media_sin_encoger": 0.645887,
+      "prob_texto": 0.622731,
+      "senal": "SUBE"
+    },
+    "XLY": {
+      "confianza": "media",
+      "n_docs": 46,
+      "n_fuentes": 3,
+      "prob_k3": 0.620363,
+      "prob_k30": 0.577602,
+      "prob_media_sin_encoger": 0.628213,
+      "prob_texto": 0.605318,
+      "senal": "SUBE"
+    }
+  },
+  "advertencia": "Señal débil si el IC del AUC incluye 0,5. No es asesoría de inversión.",
+  "cobertura": {
+    "activo_mas_cubierto": "NVDA",
+    "activo_menos_cubierto": "EPU",
+    "activos_baja_confianza": [],
+    "documentos_mas_cubierto": 103,
+    "documentos_menos_cubierto": 35
+  },
+  "descripcion": "Señal de texto P(alcista) por activo, con encogimiento K, ablación y quinto motor.",
+  "encogimiento": {
+    "K_base": 10,
+    "K_probados": [
+      3,
+      10,
+      30
+    ],
+    "cambian_con_K3": [],
+    "cambian_con_K30": [],
+    "n_cambian_K3": 0,
+    "n_cambian_K30": 0,
+    "tabla": {
+      "AAPL": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "AMZN": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "B": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "BHP": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "BVN": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "EPU": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "FSM": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "GOOGL": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "META": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "MSFT": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "NVDA": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "QQQ": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "SCCO": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "SPY": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "TSLA": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "XLB": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "XLC": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "XLE": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "XLF": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "XLI": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "XLK": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "XLP": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "XLRE": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "XLU": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "XLV": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      },
+      "XLY": {
+        "cambia_k3": false,
+        "cambia_k30": false,
+        "k10": "SUBE",
+        "k3": "SUBE",
+        "k30": "SUBE"
+      }
+    }
+  },
+  "fecha": "2026-12-08",
+  "limites": [
+    "El modelo se entrena con mensajes de foro y se aplica a noticias: hay cambio de dominio.",
+    "La cobertura por activo depende del corpus disponible; los activos con menos documentos tienen más incertidumbre.",
+    "El quinto motor se mide en los mismos 551 mensajes, no en un conjunto externo."
+  ],
+  "modelo": {
+    "auc_ic95": [
+      0.450431,
+      0.619608
+    ],
+    "auc_prueba": 0.533991,
+    "caracteristicas": "TF-IDF de título + resumen (unicode, min_df=1, stop_words=english)",
+    "division": "cronológica 70/30 por fecha",
+    "encogimiento_K": 10,
+    "entrenamiento": "551 mensajes de StockTwits con etiqueta del autor",
+    "n_test": 166,
+    "n_train": 385,
+    "semilla": 2026,
+    "tasa_base_prueba": 0.457831,
+    "tipo": "regresión logística 
+... (recortado a 12000 caracteres; el artefacto completo está en data_real/t15/12_senal_texto.json)
