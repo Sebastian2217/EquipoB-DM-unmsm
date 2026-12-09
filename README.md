@@ -22,15 +22,19 @@
 ### HTML5: https://developer.mozilla.org/es/docs/Web/HTML
 ### CSS3: https://developer.mozilla.org/es/docs/Web/CSS
 ### JavaScript: https://developer.mozilla.org/es/docs/Web/JavaScript
+### ECharts: https://echarts.apache.org/
 ### Python: https://www.python.org/
 ### pandas: https://pandas.pydata.org/
+### NumPy: https://numpy.org/
 ### scikit-learn: https://scikit-learn.org/
+### SciPy: https://scipy.org/
 ### yfinance: https://pypi.org/project/yfinance/
-### cvxpy: https://www.cvxpy.org/
-### ECharts: https://echarts.apache.org/
-### MediaPipe: https://ai.google.dev/edge/mediapipe/solutions/vision/task_vision
-### Playwright: https://playwright.dev/
+### Hugging Face Transformers: https://huggingface.co/docs/transformers
+### PyTorch: https://pytorch.org/
 ### Node.js: https://nodejs.org/
+### Playwright: https://playwright.dev/
+### GitHub Actions: https://github.com/features/actions
+### GitHub Pages: https://pages.github.com/
 ### GitHub: https://github.com/
 
 ---
