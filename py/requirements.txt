@@ -1,0 +1,9 @@
+# Dependencias adicionales del pipeline del T15 (se suman a requirements.txt de la raíz).
+# Instalar después de las de la raíz:
+#   python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+#   python -m pip install -r requirements.txt
+#   python -m pip install -r py/requirements.txt
+#
+# Versiones verificadas en la máquina donde se generaron los artefactos (Python 3.11).
+transformers==5.26.0
+networkx==3.6.1

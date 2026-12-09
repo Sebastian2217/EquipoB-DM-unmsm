@@ -1,0 +1,44 @@
+@startuml T15_componentes
+title TG15 · Componentes del sistema web
+
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+left to right direction
+
+package "Navegador" {
+  [Páginas base\nindex, clasificación, regresión…] as PBase
+  [6 páginas T15\nnoticias, clustering, series…] as PT15
+  [common.js\nEIA: datos, i18n, UI] as Comun
+  [Módulos T15\njs/noticias.js …] as ModT15
+  [Locales\n12 idiomas completos + qu-PE] as Loc
+  [ECharts 5.5.1\nCDN fija] as ECharts
+  [Service worker\nsw.js · 1.5.0-t15] as SW
+}
+
+package "GitHub Pages" {
+  [HTML + CSS + JS\nsitio estático] as Pages
+}
+
+package "GitHub Actions" {
+  [Pipeline Python\nM1 → M2 → T9…T14 → M4 → M3] as Pipe
+}
+
+database "data/\nDataLab (intacto)" as Data
+database "data_real/\nYahoo + t15/" as DataReal
+
+PBase --> Comun
+PT15 --> Comun
+PT15 --> ModT15
+ModT15 --> Comun
+Comun --> Loc
+Comun --> ECharts
+
+PT15 --> DataReal : lee t15/
+PBase --> Data
+PBase --> DataReal
+Pipe --> DataReal : publica JSON
+SW ..> Pages : cachea el cascarón
+Pages --> PT15 : sirve
+Pages --> PBase : sirve
+
+@enduml

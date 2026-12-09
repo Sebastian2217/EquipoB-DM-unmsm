@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="clasificacion.titulo_pagina">Clasificación binaria de tendencia · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="clasificacion.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="clasificacion.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="clasificacion.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="clasificacion.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="clasificacion.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="clasificacion.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="clasificacion.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="clasificacion.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="clasificacion.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="clasificacion.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="clasificacion.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="clasificacion.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="clasificacion.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="clasificacion.html"></head>
+<body data-page="clasificacion">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="clasificacion.titulo">Clasificación binaria de tendencia</h1>
+<p class="sub" data-i18n="clasificacion.sub">¿Sube o baja cada activo? Solo hay dos clases: SUBE o BAJA.</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
+<p class="acciones-vista"><button type="button" class="btn-enlace" data-copiar-enlace data-i18n-attr="title=shell.copiar_enlace_titulo" title="Copiar el enlace de esta vista, con su activo, filtros y periodo"><span data-i18n="shell.copiar_enlace">Copiar enlace</span></button></p><!-- la URL lleva el estado de la vista (Spec W14 G.5.2) -->
+<div id="ficha"></div>
+
+<section class="card" id="corte-real" hidden>
+  <label for="corte" data-i18n="comun.corte_rotulo">Fecha de corte de los modelos</label>
+  <select id="corte"></select>
+</section>
+
+<section class="card" aria-labelledby="h-filtros">
+  <h2 id="h-filtros" data-i18n="clasificacion.filtros">Filtros</h2>
+  <div class="row">
+    <div><label for="filtro-grupo" data-i18n="comun.grupo">Grupo</label><select id="filtro-grupo"></select></div>
+    <div><span class="rotulo" data-i18n="comun.familia">Familia</span><div id="filtro-familia"></div></div>
+    <div><span class="rotulo" data-i18n="clasificacion.vista">Vista</span><div id="vista"></div></div>
+    <label class="casilla"><input type="checkbox" id="solo-watchlist"> <span data-i18n="clasificacion.solo_watchlist">Solo mi watchlist</span></label>
+  </div>
+  <details id="modelos-visibles"><summary data-i18n="clasificacion.modelos_visibles">Modelos visibles</summary><div id="lista-modelos" class="lista-casillas"></div></details>
+  <p id="contador" class="mut" role="status"></p>
+</section>
+
+<div class="dos-col">
+  <section class="card" aria-labelledby="h-mapa">
+    <h2 id="h-mapa" data-i18n="clasificacion.mapa_titulo">Mapa de calor: probabilidad de SUBE por activo y modelo</h2>
+    <p class="mut" data-i18n="clasificacion.mapa_ayuda">Cada celda dice SUBE o BAJA con su símbolo y la probabilidad de SUBE. Elige un activo para ver su consenso.</p>
+    <!-- «Escuchar el consenso» oculto por decisión de Josué (19-nov); el código queda por si se vuelve a mostrar -->
+    <p class="acciones" hidden><button type="button" id="escuchar-mapa" aria-pressed="false"><span aria-hidden="true">♪</span> <span data-i18n="clasificacion.escuchar_mapa">Escuchar el consenso</span></button></p>
+    <div id="mapa-envoltura"></div>
+  </section>
+  <section class="card" id="consenso" aria-labelledby="h-consenso"></section>
+</div>
+
+<div class="dos-col">
+  <section class="card" aria-labelledby="h-metricas">
+    <h2 id="h-metricas" data-i18n="clasificacion.metricas_titulo">Métricas por modelo</h2>
+    <p class="mut" data-i18n="clasificacion.metricas_ayuda">Elige un modelo para ver su matriz de confusión. Los encabezados ordenan la tabla.</p>
+    <div id="metricas"></div>
+  </section>
+  <section class="card" id="matriz-confusion" aria-live="polite"></section>
+</div>
+
+<section class="card" id="honestidad"></section>
+<script src="js/clasificacion.js"></script>
+</main></body></html>

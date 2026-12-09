@@ -1,0 +1,615 @@
+{
+ "fecha": "2026-12-08",
+ "modo": "real",
+ "descripcion": "Grafo de correlación con aristas para correlación >= 0,50.",
+ "metodo": {
+  "umbral": 0.5,
+  "peso": "correlación",
+  "centralidad": "intermediación normalizada",
+  "comunidades": "modularidad greedy con pesos"
+ },
+ "nodos": [
+  {
+   "ticker": "AAPL",
+   "grado": 0,
+   "fuerza": 0.0,
+   "intermediacion": 0.0
+  },
+  {
+   "ticker": "AMZN",
+   "grado": 4,
+   "fuerza": 2.418864,
+   "intermediacion": 0.0
+  },
+  {
+   "ticker": "B",
+   "grado": 6,
+   "fuerza": 4.493728,
+   "intermediacion": 0.0
+  },
+  {
+   "ticker": "BHP",
+   "grado": 10,
+   "fuerza": 6.668053,
+   "intermediacion": 0.037116
+  },
+  {
+   "ticker": "BVN",
+   "grado": 6,
+   "fuerza": 4.482549,
+   "intermediacion": 0.0
+  },
+  {
+   "ticker": "EPU",
+   "grado": 10,
+   "fuerza": 6.983897,
+   "intermediacion": 0.037116
+  },
+  {
+   "ticker": "FSM",
+   "grado": 6,
+   "fuerza": 4.363923,
+   "intermediacion": 0.0
+  },
+  {
+   "ticker": "GOOGL",
+   "grado": 5,
+   "fuerza": 2.863142,
+   "intermediacion": 0.003333
+  },
+  {
+   "ticker": "META",
+   "grado": 1,
+   "fuerza": 0.692283,
+   "intermediacion": 0.0
+  },
+  {
+   "ticker": "MSFT",
+   "grado": 0,
+   "fuerza": 0.0,
+   "intermediacion": 0.0
+  },
+  {
+   "ticker": "NVDA",
+   "grado": 4,
+   "fuerza": 2.670216,
+   "intermediacion": 0.0
+  },
+  {
+   "ticker": "QQQ",
+   "grado": 10,
+   "fuerza": 6.873707,
+   "intermediacion": 0.033088
+  },
+  {
+   "ticker": "SCCO",
+   "grado": 10,
+   "fuerza": 6.74282,
+   "intermediacion": 0.037116
+  },
+  {
+   "ticker": "SPY",
+   "grado": 14,
+   "fuerza": 9.235374,
+   "intermediacion": 0.32647
+  },
+  {
+   "ticker": "TSLA",
+   "grado": 5,
+   "fuerza": 3.193048,
+   "intermediacion": 0.001944
+  },
+  {
+   "ticker": "XLB",
+   "grado": 9,
+   "fuerza": 5.466093,
+   "intermediacion": 0.054818
+  },
+  {
+   "ticker": "XLC",
+   "grado": 5,
+   "fuerza": 3.080034,
+   "intermediacion": 0.07
+  },
+  {
+   "ticker": "XLE",
+   "grado": 0,
+   "fuerza": 0.0,
+   "intermediacion": 0.0
+  },
+  {
+   "ticker": "XLF",
+   "grado": 3,
+   "fuerza": 1.622676,
+   "intermediacion": 0.24
+  },
+  {
+   "ticker": "XLI",
+   "grado": 8,
+   "fuerza": 4.862078,
+   "intermediacion": 0.004556
+  },
+  {
+   "ticker": "XLK",
+   "grado": 8,
+   "fuerza": 5.491918,
+   "intermediacion": 0.014338
+  },
+  {
+   "ticker": "XLP",
+   "grado": 2,
+   "fuerza": 1.080868,
+   "intermediacion": 0.0
+  },
+  {
+   "ticker": "XLRE",
+   "grado": 4,
+   "fuerza": 2.151615,
+   "intermediacion": 0.196667
+  },
+  {
+   "ticker": "XLU",
+   "grado": 1,
+   "fuerza": 0.582122,
+   "intermediacion": 0.0
+  },
+  {
+   "ticker": "XLV",
+   "grado": 2,
+   "fuerza": 1.059633,
+   "intermediacion": 0.0
+  },
+  {
+   "ticker": "XLY",
+   "grado": 9,
+   "fuerza": 5.653966,
+   "intermediacion": 0.110104
+  }
+ ],
+ "aristas": [
+  {
+   "a": "XLK",
+   "b": "QQQ",
+   "correlacion": 0.968275
+  },
+  {
+   "a": "SPY",
+   "b": "QQQ",
+   "correlacion": 0.939504
+  },
+  {
+   "a": "XLK",
+   "b": "SPY",
+   "correlacion": 0.877972
+  },
+  {
+   "a": "SCCO",
+   "b": "EPU",
+   "correlacion": 0.875846
+  },
+  {
+   "a": "FSM",
+   "b": "B",
+   "correlacion": 0.841715
+  },
+  {
+   "a": "SCCO",
+   "b": "BHP",
+   "correlacion": 0.829476
+  },
+  {
+   "a": "BVN",
+   "b": "EPU",
+   "correlacion": 0.829273
+  },
+  {
+   "a": "BHP",
+   "b": "EPU",
+   "correlacion": 0.807896
+  },
+  {
+   "a": "BVN",
+   "b": "B",
+   "correlacion": 0.807299
+  },
+  {
+   "a": "B",
+   "b": "EPU",
+   "correlacion": 0.774903
+  },
+  {
+   "a": "FSM",
+   "b": "EPU",
+   "correlacion": 0.773018
+  },
+  {
+   "a": "BVN",
+   "b": "FSM",
+   "correlacion": 0.767428
+  },
+  {
+   "a": "XLY",
+   "b": "SPY",
+   "correlacion": 0.766847
+  },
+  {
+   "a": "XLI",
+   "b": "SPY",
+   "correlacion": 0.742528
+  },
+  {
+   "a": "BHP",
+   "b": "B",
+   "correlacion": 0.7417
+  },
+  {
+   "a": "NVDA",
+   "b": "XLK",
+   "correlacion": 0.740682
+  },
+  {
+   "a": "BVN",
+   "b": "SCCO",
+   "correlacion": 0.736884
+  },
+  {
+   "a": "BVN",
+   "b": "BHP",
+   "correlacion": 0.725891
+  },
+  {
+   "a": "AMZN",
+   "b": "XLY",
+   "correlacion": 0.720502
+  },
+  {
+   "a": "NVDA",
+   "b": "QQQ",
+   "correlacion": 0.719083
+  },
+  {
+   "a": "TSLA",
+   "b": "QQQ",
+   "correlacion": 0.702278
+  },
+  {
+   "a": "NVDA",
+   "b": "SPY",
+   "correlacion": 0.700858
+  },
+  {
+   "a": "SCCO",
+   "b": "B",
+   "correlacion": 0.698684
+  },
+  {
+   "a": "FSM",
+   "b": "BHP",
+   "correlacion": 0.698079
+  },
+  {
+   "a": "META",
+   "b": "XLC",
+   "correlacion": 0.692283
+  },
+  {
+   "a": "FSM",
+   "b": "SCCO",
+   "correlacion": 0.680486
+  },
+  {
+   "a": "TSLA",
+   "b": "XLY",
+   "correlacion": 0.673187
+  },
+  {
+   "a": "TSLA",
+   "b": "SPY",
+   "correlacion": 0.670466
+  },
+  {
+   "a": "XLI",
+   "b": "QQQ",
+   "correlacion": 0.658681
+  },
+  {
+   "a": "XLB",
+   "b": "EPU",
+   "correlacion": 0.65246
+  },
+  {
+   "a": "GOOGL",
+   "b": "XLC",
+   "correlacion": 0.648675
+  },
+  {
+   "a": "XLI",
+   "b": "XLB",
+   "correlacion": 0.646083
+  },
+  {
+   "a": "XLY",
+   "b": "QQQ",
+   "correlacion": 0.644672
+  },
+  {
+   "a": "XLY",
+   "b": "XLC",
+   "correlacion": 0.641671
+  },
+  {
+   "a": "TSLA",
+   "b": "XLK",
+   "correlacion": 0.637524
+  },
+  {
+   "a": "BHP",
+   "b": "XLB",
+   "correlacion": 0.632388
+  },
+  {
+   "a": "B",
+   "b": "XLB",
+   "correlacion": 0.629428
+  },
+  {
+   "a": "GOOGL",
+   "b": "AMZN",
+   "correlacion": 0.618419
+  },
+  {
+   "a": "BVN",
+   "b": "XLB",
+   "correlacion": 0.615775
+  },
+  {
+   "a": "XLK",
+   "b": "XLI",
+   "correlacion": 0.611735
+  },
+  {
+   "a": "SCCO",
+   "b": "XLB",
+   "correlacion": 0.604736
+  },
+  {
+   "a": "FSM",
+   "b": "XLB",
+   "correlacion": 0.603199
+  },
+  {
+   "a": "SPY",
+   "b": "EPU",
+   "correlacion": 0.599274
+  },
+  {
+   "a": "SCCO",
+   "b": "QQQ",
+   "correlacion": 0.598287
+  },
+  {
+   "a": "SCCO",
+   "b": "SPY",
+   "correlacion": 0.593808
+  },
+  {
+   "a": "BHP",
+   "b": "SPY",
+   "correlacion": 0.589249
+  },
+  {
+   "a": "XLU",
+   "b": "XLRE",
+   "correlacion": 0.582122
+  },
+  {
+   "a": "SCCO",
+   "b": "XLK",
+   "correlacion": 0.574786
+  },
+  {
+   "a": "XLF",
+   "b": "XLY",
+   "correlacion": 0.571256
+  },
+  {
+   "a": "BHP",
+   "b": "QQQ",
+   "correlacion": 0.569476
+  },
+  {
+   "a": "QQQ",
+   "b": "EPU",
+   "correlacion": 0.568439
+  },
+  {
+   "a": "XLI",
+   "b": "EPU",
+   "correlacion": 0.566581
+  },
+  {
+   "a": "XLC",
+   "b": "SPY",
+   "correlacion": 0.563625
+  },
+  {
+   "a": "XLY",
+   "b": "XLI",
+   "correlacion": 0.55748
+  },
+  {
+   "a": "GOOGL",
+   "b": "SPY",
+   "correlacion": 0.55348
+  },
+  {
+   "a": "XLF",
+   "b": "SPY",
+   "correlacion": 0.550371
+  },
+  {
+   "a": "SCCO",
+   "b": "XLI",
+   "correlacion": 0.549826
+  },
+  {
+   "a": "AMZN",
+   "b": "SPY",
+   "correlacion": 0.546163
+  },
+  {
+   "a": "XLP",
+   "b": "XLRE",
+   "correlacion": 0.54484
+  },
+  {
+   "a": "BHP",
+   "b": "XLK",
+   "correlacion": 0.544734
+  },
+  {
+   "a": "XLB",
+   "b": "SPY",
+   "correlacion": 0.54123
+  },
+  {
+   "a": "XLY",
+   "b": "XLB",
+   "correlacion": 0.540793
+  },
+  {
+   "a": "GOOGL",
+   "b": "XLY",
+   "correlacion": 0.537557
+  },
+  {
+   "a": "XLK",
+   "b": "EPU",
+   "correlacion": 0.536208
+  },
+  {
+   "a": "XLV",
+   "b": "XLP",
+   "correlacion": 0.536029
+  },
+  {
+   "a": "AMZN",
+   "b": "XLC",
+   "correlacion": 0.53378
+  },
+  {
+   "a": "BHP",
+   "b": "XLI",
+   "correlacion": 0.529164
+  },
+  {
+   "a": "XLV",
+   "b": "XLRE",
+   "correlacion": 0.523604
+  },
+  {
+   "a": "NVDA",
+   "b": "TSLA",
+   "correlacion": 0.509593
+  },
+  {
+   "a": "GOOGL",
+   "b": "QQQ",
+   "correlacion": 0.505011
+  },
+  {
+   "a": "XLF",
+   "b": "XLRE",
+   "correlacion": 0.501049
+  }
+ ],
+ "comunidades": [
+  [
+   "B",
+   "BHP",
+   "BVN",
+   "EPU",
+   "FSM",
+   "SCCO",
+   "XLB"
+  ],
+  [
+   "NVDA",
+   "QQQ",
+   "SPY",
+   "TSLA",
+   "XLI",
+   "XLK"
+  ],
+  [
+   "AMZN",
+   "GOOGL",
+   "META",
+   "XLC",
+   "XLY"
+  ],
+  [
+   "XLF",
+   "XLP",
+   "XLRE",
+   "XLU",
+   "XLV"
+  ],
+  [
+   "AAPL"
+  ],
+  [
+   "MSFT"
+  ],
+  [
+   "XLE"
+  ]
+ ],
+ "resumen": {
+  "nodos": 26,
+  "aristas": 71,
+  "densidad": 0.218462,
+  "grado_medio": 5.4615,
+  "hhi_intermediacion": 0.16777246495567924,
+  "nodo_mas_central": "SPY",
+  "top_intermediacion": [
+   [
+    "SPY",
+    0.32646969696969697
+   ],
+   [
+    "XLF",
+    0.24000000000000002
+   ],
+   [
+    "XLRE",
+    0.19666666666666668
+   ],
+   [
+    "XLY",
+    0.11010353535353536
+   ],
+   [
+    "XLC",
+    0.07
+   ]
+  ]
+ },
+ "referencia_ingenuas": {
+  "grafo_completo": {
+   "aristas": 325,
+   "hhi_intermediacion": null,
+   "lectura": "sin estructura, la intermediación se reparte por igual (HHI = 1/n)"
+  },
+  "umbral_alternativo": {
+   "0.3": 150,
+   "0.5": 71,
+   "0.7": 22
+  }
+ },
+ "lectura": [
+  "Una correlación alta no implica causalidad ni una comunidad económica real.",
+  "La intermediación en un grafo denso se reparte; un HHI bajo indica que no hay un único puente.",
+  "El umbral cambia el número de aristas: se reporta la sensibilidad para no fijar una sola foto."
+ ]
+}

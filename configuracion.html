@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="config.titulo_pagina">Configuración · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="configuracion.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="configuracion.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="configuracion.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="configuracion.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="configuracion.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="configuracion.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="configuracion.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="configuracion.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="configuracion.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="configuracion.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="configuracion.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="configuracion.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="configuracion.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="configuracion.html"></head>
+<body data-page="configuracion">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/lib/almacen.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="config.titulo">Configuración</h1>
+<p class="sub" data-i18n="config.sub">Idioma, región, zona horaria y apariencia. Se guardan solo en este navegador y valen para todas las páginas.</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
+
+<section class="card" aria-labelledby="h-idioma">
+  <h2 id="h-idioma" data-i18n="config.idioma_titulo">Idioma y región</h2>
+  <p class="mut" data-i18n="config.idioma_ayuda">Cada idioma aparece con su nombre en su propio idioma (endónimo), sin banderas.</p>
+  <fieldset class="idiomas"><legend data-i18n="config.idioma_leyenda">Idioma de la interfaz</legend><div id="idiomas" class="idiomas-lista"></div></fieldset>
+  <fieldset class="opciones-fila"><legend data-i18n="config.numeros_leyenda">Dígitos</legend><div id="numeros"></div></fieldset>
+</section>
+
+<section class="card" aria-labelledby="h-vista">
+  <h2 id="h-vista" data-i18n="config.vista_titulo">Vista previa con datos del sistema</h2>
+  <p class="mut" data-i18n="config.vista_ayuda">Los mismos datos con otro formato: la cantidad y la divisa no cambian al cambiar de idioma.</p>
+  <div id="vista"></div>
+</section>
+
+<section class="card" aria-labelledby="h-zona">
+  <h2 id="h-zona" data-i18n="config.zona_titulo">Zona horaria</h2>
+  <p class="mut" data-i18n="config.zona_ayuda">La hora de cierre del mercado se calcula en Nueva York y se muestra en la zona que elijas.</p>
+  <label for="zona" data-i18n="config.zona_rotulo">Tu zona horaria</label>
+  <select id="zona"></select>
+  <p id="zona-ejemplo" role="status"></p>
+</section>
+
+<section class="card" aria-labelledby="h-apariencia">
+  <h2 id="h-apariencia" data-i18n="config.apariencia_titulo">Apariencia</h2>
+  <fieldset class="opciones-fila"><legend data-i18n="config.tema_leyenda">Tema</legend><div id="temas"></div></fieldset>
+  <fieldset class="opciones-fila"><legend data-i18n="config.colores_leyenda">Colores de alza y baja</legend><div id="colores"></div>
+    <p class="mut" data-i18n="config.colores_ayuda">El color nunca va solo: ▲ ▼ y el signo lo acompañan siempre.</p><p id="colores-muestra"></p></fieldset>
+</section>
+
+<section class="card" aria-labelledby="h-teclado">
+  <h2 id="h-teclado" data-i18n="config.teclado_titulo">Teclado</h2>
+  <p class="mut" data-i18n="config.teclado_ayuda">Atajos de una tecla para ir más rápido. No usan Ctrl ni Alt, así que no chocan con los del navegador, y no actúan mientras escribes en un campo.</p>
+  <p><label class="opcion"><input type="checkbox" id="atajos"> <span data-i18n="config.atajos">Usar atajos de una tecla</span></label></p>
+  <p><button type="button" id="ver-atajos" data-i18n="config.ver_atajos">Ver todos los atajos</button></p>
+</section>
+
+<section class="card" aria-labelledby="h-instalar">
+  <h2 id="h-instalar" data-i18n="pwa.titulo">Instalar la app</h2>
+  <div id="instalar-app" class="reserva"></div><!-- lo pinta EIA.ui.instalarApp (PWA, Spec W14 G.5.5) -->
+</section>
+
+<section class="card" aria-labelledby="h-herramientas">
+  <h2 id="h-herramientas" data-i18n="config.herramientas_titulo">Herramientas de internacionalización</h2>
+  <p class="mut" data-i18n="config.herramientas_ayuda">Para probar la interfaz: la pseudolocalización alarga los textos y la auditoría cuenta los textos truncados y los desbordes.</p>
+  <p class="acciones" id="pseudo"></p>
+  <p class="acciones"><button type="button" id="auditar" class="primary" data-i18n="config.auditar">Auditar las páginas en este idioma</button>
+    <button type="button" id="exportar" data-i18n="config.exportar" disabled>Exportar CSV</button></p>
+  <p id="auditoria-estado" role="status" aria-live="polite"></p>
+  <div id="auditoria"></div>
+</section>
+<section class="card" aria-labelledby="h-datos-locales" id="donde-datos">
+  <h2 id="h-datos-locales" data-i18n="datos.titulo">Dónde se guardan tus datos</h2>
+  <div id="datos-locales" class="reserva datos-locales"></div><!-- lo pinta EIA.ui.datosLocales (Spec W14 G.4, Cuenta) -->
+</section>
+<script src="js/configuracion.js"></script>
+</main></body></html>

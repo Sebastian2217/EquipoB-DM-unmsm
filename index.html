@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="dashboard.titulo_pagina">Dashboard · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="index.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="index.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="index.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="index.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="index.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="index.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="index.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="index.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="index.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="index.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="index.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="index.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="index.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script></head>
+<body data-page="dashboard">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/lib/estadistica.js"></script>
+<script src="js/lib/mercado.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="dashboard.titulo">Dashboard de mercado</h1>
+<p class="sub" data-i18n="dashboard.sub">Precios, variaciones y riesgo de los activos del universo.</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
+<p class="acciones-vista"><button type="button" class="btn-enlace" data-copiar-enlace data-i18n-attr="title=shell.copiar_enlace_titulo" title="Copiar el enlace de esta vista, con su activo, filtros y periodo"><span data-i18n="shell.copiar_enlace">Copiar enlace</span></button></p><!-- la URL lleva el estado de la vista (Spec W14 G.5.2) -->
+<div class="grid" id="kpis"></div>
+
+<section class="card" aria-labelledby="h-controles">
+  <h2 id="h-controles" data-i18n="dashboard.controles">Activo y periodo</h2>
+  <div class="row">
+    <div><label for="activo" data-i18n="comun.activo">Activo</label><select id="activo"></select></div>
+    <div><span class="rotulo" data-i18n="dashboard.rango">Periodo</span><div id="rango"></div></div>
+  </div>
+  <div class="row" id="fechas" hidden>
+    <div><label for="desde" data-i18n="dashboard.desde">Desde</label><input type="date" id="desde"></div>
+    <div><label for="hasta" data-i18n="dashboard.hasta">Hasta</label><input type="date" id="hasta"></div>
+  </div>
+  <p id="nota-serie" class="mut" role="status"></p>
+</section>
+
+<div id="grafico"></div>
+
+<section class="card" aria-labelledby="h-universo">
+  <h2 id="h-universo" data-i18n="dashboard.universo_titulo">Universo de activos</h2>
+  <div class="row"><div><label for="filtro-grupo" data-i18n="dashboard.filtro_grupo">Filtrar la tabla por grupo</label><select id="filtro-grupo"></select></div></div>
+  <p class="mut" data-i18n="dashboard.universo_ayuda">Elige un ticker para ver su gráfico. La estrella lo agrega a tu watchlist.</p>
+  <div id="universo"></div>
+</section>
+<script src="js/dashboard.js"></script>
+</main></body></html>

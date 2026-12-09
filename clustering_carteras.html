@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="clustering_carteras.titulo_pagina">Clustering de carteras · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+<link rel="alternate" hreflang="es-PE" href="clustering_carteras.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="clustering_carteras.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="clustering_carteras.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="clustering_carteras.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="clustering_carteras.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="clustering_carteras.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="clustering_carteras.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="clustering_carteras.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="clustering_carteras.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="clustering_carteras.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="clustering_carteras.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="clustering_carteras.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="clustering_carteras.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="clustering_carteras.html"></head>
+<body data-page="clustering_carteras">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/lib/t15.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="clustering_carteras.titulo">Clustering de carteras</h1>
+<p class="sub" data-i18n="clustering_carteras.sub">Cuántos grupos independientes contiene cada cartera y cuánto peso queda en los dos mayores.</p>
+<p class="aviso" role="note"></p>
+<section class="card" id="estado" hidden></section>
+
+<section class="card" aria-labelledby="h-recalculo">
+  <h2 id="h-recalculo" data-i18n="clustering_carteras.recalculo_titulo">Recálculo en tu navegador</h2>
+  <p class="mut" data-i18n="clustering_carteras.recalculo_ayuda">La página repite el agrupamiento desde la matriz de correlación y la covarianza. Si una métrica no coincide con el archivo, se muestra el valor del navegador y se avisa.</p>
+  <p class="acciones"><button type="button" id="btn-recalcular" class="primary" data-i18n="clustering_carteras.recalcular">Recalcular ahora</button>
+  <button type="button" id="btn-descargar" data-i18n="clustering_carteras.descargar">Descargar reporte</button></p>
+  <div id="recalculo-caja" role="status"></div>
+</section>
+
+<section class="card" aria-labelledby="h-carteras">
+  <h2 id="h-carteras" data-i18n="clustering_carteras.tabla_titulo">Las carteras del sistema</h2>
+  <p class="mut" data-i18n="clustering_carteras.tabla_ayuda">Métricas leídas del contrato. ENC es el número efectivo de grupos; DR compara la volatilidad ponderada con la de la cartera.</p>
+  <div id="tabla-carteras"></div>
+</section>
+
+<section class="card" aria-labelledby="h-grupos">
+  <h2 id="h-grupos" data-i18n="clustering_carteras.grupos_titulo">Composición de grupos</h2>
+  <p class="mut" data-i18n="clustering_carteras.grupos_ayuda">Activos de cada grupo y peso acumulado. Los grupos salen de la correlación, no de los sectores declarados.</p>
+  <div id="grupos"></div>
+</section>
+
+<section class="card" aria-labelledby="h-sensibilidad">
+  <h2 id="h-sensibilidad" data-i18n="clustering_carteras.sensibilidad_titulo">Sensibilidad del corte</h2>
+  <div id="sensibilidad"></div>
+</section>
+
+<section class="card" aria-labelledby="h-referencia">
+  <h2 id="h-referencia" data-i18n="clustering_carteras.referencia_titulo">Referencia y validación</h2>
+  <div id="referencia"></div>
+</section>
+
+<section class="card" aria-labelledby="h-lectura">
+  <h2 id="h-lectura" data-i18n="clustering_carteras.lectura_titulo">Cómo leerlo</h2>
+  <ul id="lectura"></ul>
+</section>
+<script src="js/clustering_carteras.js"></script>
+</main></body></html>

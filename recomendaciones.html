@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="recomendaciones.titulo_pagina">Recomendaciones · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="recomendaciones.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="recomendaciones.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="recomendaciones.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="recomendaciones.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="recomendaciones.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="recomendaciones.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="recomendaciones.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="recomendaciones.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="recomendaciones.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="recomendaciones.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="recomendaciones.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="recomendaciones.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="recomendaciones.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="recomendaciones.html"></head>
+<body data-page="recomendaciones">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/lib/estadistica.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="recomendaciones.titulo">Recomendaciones</h1>
+<p class="sub" data-i18n="recomendaciones.sub">Una sugerencia educativa por activo, con la regla a la vista. Tú decides si la aceptas o la descartas.</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
+<p class="acciones-vista"><button type="button" class="btn-enlace" data-copiar-enlace data-i18n-attr="title=shell.copiar_enlace_titulo" title="Copiar el enlace de esta vista, con su activo, filtros y periodo"><span data-i18n="shell.copiar_enlace">Copiar enlace</span></button></p><!-- la URL lleva el estado de la vista (Spec W14 G.5.2) -->
+<section class="card" aria-labelledby="h-regla">
+  <h2 id="h-regla" data-i18n="recomendaciones.como_titulo">Cómo se decide</h2>
+  <div id="regla" class="reserva regla-caja"></div>
+</section>
+<section aria-labelledby="h-lista">
+  <h2 id="h-lista" class="sr" data-i18n="recomendaciones.lista_titulo">Recomendaciones por activo</h2>
+  <div class="reco-filtros"><span class="rotulo" id="rot-estado" data-i18n="recomendaciones.filtro">Mostrar</span><div id="filtro-estado"></div></div>
+  <div id="tarjetas" class="reserva reco-reserva"></div>
+</section>
+<script src="js/recomendaciones.js"></script>
+</main></body></html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="backtesting.titulo_pagina">Backtesting de portafolios · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="backtesting.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="backtesting.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="backtesting.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="backtesting.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="backtesting.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="backtesting.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="backtesting.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="backtesting.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="backtesting.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="backtesting.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="backtesting.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="backtesting.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="backtesting.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="backtesting.html">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script></head>
+<body data-page="backtesting">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="backtesting.titulo">Backtesting de portafolios</h1>
+<p class="sub" data-i18n="backtesting.sub">¿Cómo les habría ido a los tres perfiles en el pasado, frente al mercado? Se muestra tal como salió.</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
+<p class="acciones-vista"><button type="button" class="btn-enlace" data-copiar-enlace data-i18n-attr="title=shell.copiar_enlace_titulo" title="Copiar el enlace de esta vista, con su activo, filtros y periodo"><span data-i18n="shell.copiar_enlace">Copiar enlace</span></button></p><!-- la URL lleva el estado de la vista (Spec W14 G.5.2) -->
+<div id="ficha"></div>
+<p id="metodo" class="mut"></p>
+
+<section class="card" aria-labelledby="h-series">
+  <h2 id="h-series" data-i18n="backtesting.series_titulo">Series visibles</h2>
+  <div id="series-visibles" class="lista-casillas"></div>
+</section>
+<div id="curvas"></div>
+<div id="caidas"></div>
+
+<section class="card" aria-labelledby="h-metricas">
+  <h2 id="h-metricas" data-i18n="backtesting.metricas_titulo">Métricas</h2>
+  <p class="mut" data-i18n="backtesting.metricas_ayuda">Los encabezados ordenan la tabla. Las filas de las carteras están marcadas.</p>
+  <div id="metricas"></div>
+  <p id="verificacion" class="comprobacion"></p>
+  <p id="nota-tope" class="aviso" hidden></p>
+</section>
+
+<section class="card" aria-labelledby="h-tl">
+  <h2 id="h-tl" data-i18n="backtesting.tl_seccion">Línea de tiempo de rebalanceos</h2>
+  <div><span class="rotulo" data-i18n="backtesting.tl_cartera">Cartera</span><div id="tl-cartera"></div></div>
+  <ol id="tl-fechas" class="linea-tiempo" aria-label="Fechas de rebalanceo" data-i18n-attr="aria-label=backtesting.tl_fechas"></ol>
+  <div id="tl-detalle" aria-live="polite"></div>
+</section>
+
+<section class="card" id="interpretacion"></section>
+
+<section class="card" id="recalculo" aria-labelledby="h-recalculo">
+  <h2 id="h-recalculo" data-i18n="backtesting.recalculo_titulo">Recalcular con otro periodo</h2>
+  <p data-i18n="backtesting.recalculo_profesor">En el Modo DataLab el backtesting se lee del archivo del curso y no se recalcula. El recálculo en tu navegador está disponible en el Modo real.</p>
+  <button type="button" id="recalcular" disabled data-i18n="backtesting.recalcular">Recalcular en mi navegador</button>
+</section>
+<script src="js/backtesting.js"></script>
+</main></body></html>

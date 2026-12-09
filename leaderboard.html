@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="leaderboard.titulo_pagina">Leaderboard · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="leaderboard.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="leaderboard.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="leaderboard.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="leaderboard.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="leaderboard.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="leaderboard.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="leaderboard.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="leaderboard.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="leaderboard.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="leaderboard.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="leaderboard.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="leaderboard.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="leaderboard.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="leaderboard.html"></head>
+<body data-page="leaderboard">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="leaderboard.titulo">Leaderboard de la liga</h1>
+<p class="sub" data-i18n="leaderboard.sub">Liga ficticia de ejemplo: traders inventados y tú, según tu portafolio de Trading.</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
+<section class="card" id="mi-posicion" aria-live="polite"></section>
+<section class="card" aria-labelledby="h-liga">
+  <h2 id="h-liga" data-i18n="leaderboard.ranking">Ranking</h2>
+  <div id="liga"></div>
+</section>
+<script src="js/leaderboard.js"></script>
+</main></body></html>

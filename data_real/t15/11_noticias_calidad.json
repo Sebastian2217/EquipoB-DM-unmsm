@@ -1,0 +1,403 @@
+{
+ "fecha_corte": "2026-12-08",
+ "descripcion": "Calidad del corpus de noticias por activo: cobertura, repetición y frescura.",
+ "metodo": {
+  "agente": "TG15-InvestingAI/1.0 (proyecto academico FISI-UNMSM; uso educativo)",
+  "deduplicacion": "titulo normalizado (exacto) y TF-IDF de titulo+resumen con coseno > 0,90",
+  "vectorizador": {
+   "min_df": 1,
+   "stop_words": "english",
+   "ngram_range": [
+    1,
+    2
+   ],
+   "sublinear_tf": true
+  },
+  "umbral_casi_duplicado": 0.9,
+  "dias_recientes": 7,
+  "minimo_documentos_confianza": 20
+ },
+ "corpus": {
+  "documentos": 2173,
+  "documentos_unicos": 2013,
+  "duplicados_titulo_exacto": 153,
+  "pares_casi_duplicados": 220,
+  "pct_repeticion_global": 0.07363092498849522,
+  "fuentes": [
+   "BBC Business RSS",
+   "Bing News RSS",
+   "CNBC Investing RSS",
+   "CNBC RSS",
+   "Google News RSS",
+   "Hacker News",
+   "MarketWatch RSS",
+   "Nasdaq Markets RSS",
+   "Seeking Alpha RSS",
+   "StockTwits",
+   "Yahoo Finance RSS"
+  ],
+  "n_fuentes": 11,
+  "documentos_fuente_nueva": 7,
+  "sin_activo_asignado": 0
+ },
+ "fuentes": [
+  {
+   "nombre": "Nasdaq Markets RSS",
+   "url": "https://www.nasdaq.com/feed/rssoutbound?category=Markets",
+   "licencia": "Contenido de Nasdaq; titulos y resumenes citados con enlace a la fuente y uso educativo. No se redistribuye el texto completo.",
+   "robots": {
+    "url": "https://www.nasdaq.com/robots.txt",
+    "disponible": true,
+    "lineas": 84
+   },
+   "ok": true,
+   "items": 15,
+   "estado_http": 200
+  },
+  {
+   "nombre": "BBC Business RSS",
+   "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+   "licencia": "BBC News RSS para uso personal y educativo; se cita la fuente y se enlaza la nota original.",
+   "robots": {
+    "url": "https://www.bbc.co.uk/robots.txt",
+    "disponible": true,
+    "lineas": 217
+   },
+   "ok": true,
+   "items": 46,
+   "estado_http": 200
+  }
+ ],
+ "tabla_activos": [
+  {
+   "ticker": "XLRE",
+   "documentos": 67,
+   "documentos_unicos": 59,
+   "fuentes": 4,
+   "pct_repeticion": 0.11940298507462688,
+   "pct_ultimos_7d": 0.13432835820895522,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "MSFT",
+   "documentos": 75,
+   "documentos_unicos": 61,
+   "fuentes": 4,
+   "pct_repeticion": 0.18666666666666665,
+   "pct_ultimos_7d": 0.8933333333333333,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "XLC",
+   "documentos": 68,
+   "documentos_unicos": 62,
+   "fuentes": 4,
+   "pct_repeticion": 0.08823529411764708,
+   "pct_ultimos_7d": 0.16176470588235295,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "XLF",
+   "documentos": 69,
+   "documentos_unicos": 62,
+   "fuentes": 4,
+   "pct_repeticion": 0.10144927536231885,
+   "pct_ultimos_7d": 0.463768115942029,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "EPU",
+   "documentos": 65,
+   "documentos_unicos": 64,
+   "fuentes": 4,
+   "pct_repeticion": 0.01538461538461533,
+   "pct_ultimos_7d": 0.03076923076923077,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "XLK",
+   "documentos": 75,
+   "documentos_unicos": 69,
+   "fuentes": 4,
+   "pct_repeticion": 0.07999999999999996,
+   "pct_ultimos_7d": 0.64,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "XLP",
+   "documentos": 78,
+   "documentos_unicos": 69,
+   "fuentes": 4,
+   "pct_repeticion": 0.11538461538461542,
+   "pct_ultimos_7d": 0.3717948717948718,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "XLU",
+   "documentos": 72,
+   "documentos_unicos": 69,
+   "fuentes": 4,
+   "pct_repeticion": 0.04166666666666663,
+   "pct_ultimos_7d": 0.1111111111111111,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "XLE",
+   "documentos": 78,
+   "documentos_unicos": 70,
+   "fuentes": 4,
+   "pct_repeticion": 0.10256410256410253,
+   "pct_ultimos_7d": 0.5897435897435898,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "XLY",
+   "documentos": 76,
+   "documentos_unicos": 70,
+   "fuentes": 4,
+   "pct_repeticion": 0.07894736842105265,
+   "pct_ultimos_7d": 0.15789473684210525,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "BVN",
+   "documentos": 71,
+   "documentos_unicos": 71,
+   "fuentes": 3,
+   "pct_repeticion": 0.0,
+   "pct_ultimos_7d": 0.04225352112676056,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "QQQ",
+   "documentos": 86,
+   "documentos_unicos": 73,
+   "fuentes": 6,
+   "pct_repeticion": 0.15116279069767447,
+   "pct_ultimos_7d": 1.0,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 2
+  },
+  {
+   "ticker": "SPY",
+   "documentos": 85,
+   "documentos_unicos": 73,
+   "fuentes": 6,
+   "pct_repeticion": 0.14117647058823535,
+   "pct_ultimos_7d": 0.8705882352941177,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "XLI",
+   "documentos": 79,
+   "documentos_unicos": 73,
+   "fuentes": 4,
+   "pct_repeticion": 0.07594936708860756,
+   "pct_ultimos_7d": 0.21518987341772153,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "XLB",
+   "documentos": 80,
+   "documentos_unicos": 76,
+   "fuentes": 4,
+   "pct_repeticion": 0.050000000000000044,
+   "pct_ultimos_7d": 0.0625,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "XLV",
+   "documentos": 83,
+   "documentos_unicos": 76,
+   "fuentes": 4,
+   "pct_repeticion": 0.08433734939759041,
+   "pct_ultimos_7d": 0.3614457831325301,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "SCCO",
+   "documentos": 80,
+   "documentos_unicos": 77,
+   "fuentes": 4,
+   "pct_repeticion": 0.03749999999999998,
+   "pct_ultimos_7d": 0.125,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "BHP",
+   "documentos": 82,
+   "documentos_unicos": 79,
+   "fuentes": 4,
+   "pct_repeticion": 0.03658536585365857,
+   "pct_ultimos_7d": 0.3170731707317073,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "B",
+   "documentos": 83,
+   "documentos_unicos": 83,
+   "fuentes": 4,
+   "pct_repeticion": 0.0,
+   "pct_ultimos_7d": 0.3855421686746988,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "FSM",
+   "documentos": 83,
+   "documentos_unicos": 83,
+   "fuentes": 4,
+   "pct_repeticion": 0.0,
+   "pct_ultimos_7d": 0.012048192771084338,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "GOOGL",
+   "documentos": 97,
+   "documentos_unicos": 87,
+   "fuentes": 5,
+   "pct_repeticion": 0.1030927835051546,
+   "pct_ultimos_7d": 0.7216494845360825,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "AMZN",
+   "documentos": 99,
+   "documentos_unicos": 91,
+   "fuentes": 6,
+   "pct_repeticion": 0.08080808080808077,
+   "pct_ultimos_7d": 0.8585858585858586,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "AAPL",
+   "documentos": 98,
+   "documentos_unicos": 93,
+   "fuentes": 5,
+   "pct_repeticion": 0.05102040816326525,
+   "pct_ultimos_7d": 0.8061224489795918,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "META",
+   "documentos": 101,
+   "documentos_unicos": 99,
+   "fuentes": 5,
+   "pct_repeticion": 0.01980198019801982,
+   "pct_ultimos_7d": 0.6534653465346535,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 0
+  },
+  {
+   "ticker": "TSLA",
+   "documentos": 110,
+   "documentos_unicos": 107,
+   "fuentes": 8,
+   "pct_repeticion": 0.027272727272727226,
+   "pct_ultimos_7d": 0.8181818181818182,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 1
+  },
+  {
+   "ticker": "NVDA",
+   "documentos": 133,
+   "documentos_unicos": 117,
+   "fuentes": 10,
+   "pct_repeticion": 0.12030075187969924,
+   "pct_ultimos_7d": 0.9097744360902256,
+   "baja_confianza": false,
+   "documentos_fuente_nueva": 4
+  }
+ ],
+ "cobertura": {
+  "min": 59,
+  "max": 117,
+  "mediana": 73.0,
+  "activo_menos_cubierto": "XLRE",
+  "activos_baja_confianza": []
+ },
+ "ejemplos_casi_duplicados": [
+  {
+   "a": "$XLK $XLF $XLB Progress on the open calls, Dec 1 close. XLK/XLF, tech over financials, from 2.9106: 2.9124 at the close, +0.1%. Bar 3.0093 on Dec 7, stop 2.6144",
+   "b": "$XLK $XLF $XLB Progress on the open calls, Dec 1 close. XLK/XLF, tech over financials, from 2.9106: 2.9124 at the close, +0.1%. Bar 3.0093 on Dec 7, stop 2.6144",
+   "fuente_a": "StockTwits",
+   "fuente_b": "StockTwits",
+   "coseno": 1.0
+  },
+  {
+   "a": "$XLK $XLF $XLB Progress on the open calls, Dec 1 close. XLK/XLF, tech over financials, from 2.9106: 2.9124 at the close, +0.1%. Bar 3.0093 on Dec 7, stop 2.6144",
+   "b": "$XLK $XLF $XLB Progress on the open calls, Dec 1 close. XLK/XLF, tech over financials, from 2.9106: 2.9124 at the close, +0.1%. Bar 3.0093 on Dec 7, stop 2.6144",
+   "fuente_a": "StockTwits",
+   "fuente_b": "StockTwits",
+   "coseno": 1.0
+  },
+  {
+   "a": "$XLK $XLF $XLB Progress on the open calls, Dec 1 close. XLK/XLF, tech over financials, from 2.9106: 2.9124 at the close, +0.1%. Bar 3.0093 on Dec 7, stop 2.6144",
+   "b": "$XLK $XLF $XLB Progress on the open calls, Dec 1 close. XLK/XLF, tech over financials, from 2.9106: 2.9124 at the close, +0.1%. Bar 3.0093 on Dec 7, stop 2.6144",
+   "fuente_a": "StockTwits",
+   "fuente_b": "StockTwits",
+   "coseno": 1.0
+  },
+  {
+   "a": "Broadcom (AVGO) Heads Into December 9 Earnings With AI Chip Demand In Focus",
+   "b": "Broadcom (AVGO) Heads Into December 9 Earnings With AI Chip Demand In Focus",
+   "fuente_a": "Yahoo Finance RSS",
+   "fuente_b": "Yahoo Finance RSS",
+   "coseno": 1.0
+  },
+  {
+   "a": "01 Quantum Ahead of the Curve as AI Reshapes the Global Cybersecurity Landscape",
+   "b": "01 Quantum Ahead of the Curve as AI Reshapes the Global Cybersecurity Landscape",
+   "fuente_a": "Yahoo Finance RSS",
+   "fuente_b": "Yahoo Finance RSS",
+   "coseno": 1.0
+  },
+  {
+   "a": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+   "b": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+   "fuente_a": "Yahoo Finance RSS",
+   "fuente_b": "Yahoo Finance RSS",
+   "coseno": 1.0
+  },
+  {
+   "a": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+   "b": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+   "fuente_a": "Yahoo Finance RSS",
+   "fuente_b": "Yahoo Finance RSS",
+   "coseno": 1.0
+  },
+  {
+   "a": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+   "b": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+   "fuente_a": "Yahoo Finance RSS",
+   "fuente_b": "Yahoo Finance RSS",
+   "coseno": 1.0
+  }
+ ],
+ "limites": [
+  "La fuente nueva se consulta una vez por ejecucion; no se hace scraping de noteas completas.",
+  "La asignacion de activos es por ticker o nombre en el titulo/resumen y puede tener falsos positivos.",
+  "La marca de baja confianza usa el numero de documentos unicos, no su calidad editorial."
+ ]
+}

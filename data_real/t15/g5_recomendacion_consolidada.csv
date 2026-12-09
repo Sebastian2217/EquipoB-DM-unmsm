@@ -1,0 +1,27 @@
+﻿ticker,clasificadores,regresion,tendencia,texto,votos4,rec3,rec4,confianza
+AAPL,▲,▲,▼,▼,2,SUBE,SUBE ▲,alta
+MSFT,▲,▲,▼,▼,2,SUBE,SUBE ▲,media
+GOOGL,▲,▲,▼,▼,2,SUBE,SUBE ▲,alta
+AMZN,▲,▲,▼,▼,2,SUBE,SUBE ▲,alta
+NVDA,▲,▲,▼,▼,2,SUBE,SUBE ▲,alta
+META,▲,▲,▼,▼,2,SUBE,SUBE ▲,alta
+TSLA,▲,▲,▲,▼,3,SUBE,SUBE ▲,alta
+BVN,▲,▲,▼,▲,3,SUBE,SUBE ▲,media
+FSM,▲,▲,▼,▲,3,SUBE,SUBE ▲,alta
+SCCO,▲,▲,▼,▲,3,SUBE,SUBE ▲,media
+BHP,▲,▲,▼,▲,3,SUBE,SUBE ▲,media
+B,▲,▲,▼,▲,3,SUBE,SUBE ▲,alta
+XLK,▲,▲,▼,▼,2,SUBE,SUBE ▲,media
+XLF,▲,▲,▼,▼,2,SUBE,SUBE ▲,media
+XLE,▲,▲,▼,▲,3,SUBE,SUBE ▲,media
+XLV,▲,▲,▼,▲,3,SUBE,SUBE ▲,media
+XLY,▲,▲,▼,▲,3,SUBE,SUBE ▲,media
+XLP,▲,▲,▲,▼,3,SUBE,SUBE ▲,media
+XLI,▲,▲,▲,▲,4,SUBE,SUBE ▲,media
+XLU,▲,▲,▲,▲,4,SUBE,SUBE ▲,media
+XLB,▲,▲,▼,▲,3,SUBE,SUBE ▲,media
+XLRE,▲,▲,▼,▲,3,SUBE,SUBE ▲,media
+XLC,▲,▲,▲,▲,4,SUBE,SUBE ▲,media
+SPY,▲,▲,▼,▼,2,SUBE,SUBE ▲,media
+QQQ,▲,▲,▼,▼,2,SUBE,SUBE ▲,media
+EPU,▲,▲,▼,▼,2,SUBE,SUBE ▲,media

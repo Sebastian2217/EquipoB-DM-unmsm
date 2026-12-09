@@ -1,0 +1,37 @@
+@startuml S14_UML_secuencia_orden
+' Secuencia: orden simulada con confirmación (Spec W14 G.4, Operación: «validaciones claras; simulado siempre visible»).
+skinparam participantBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+title Orden simulada con confirmación
+
+actor Persona
+participant "trading.js" as trading
+participant "EIA.cartera\n(js/common.js)" as cartera
+participant "Diálogo de confirmación\n(◆ SIMULACIÓN)" as dialogo
+participant "EIA.estado\n(localStorage)" as estado
+participant "EIA.notificaciones" as notif
+
+Persona -> trading : activo, Comprar, cantidad
+trading -> cartera : validar(orden, precio, efectivo)
+alt datos inválidos (cantidad, efectivo o posición)
+  cartera --> trading : errores por campo
+  trading -> Persona : error junto al campo (aria-invalid)\ny foco en el primero
+else válida
+  trading -> dialogo : resumen: activo, lado, cantidad,\nprecio, total, efectivo después
+  dialogo -> Persona : «SIMULACIÓN · sin dinero real»
+  alt Persona confirma
+    Persona -> dialogo : Confirmar compra
+    dialogo -> trading : sí
+    trading -> cartera : ejecutar(cartera, orden, precio)
+    cartera -> estado : eia_port (cartera simulada)
+    trading -> estado : eia_ordenes += orden (instante ISO)
+    trading -> notif : agregar(orden)
+    trading -> Persona : nota «Orden ejecutada» + enlace al Historial
+  else Persona cancela
+    Persona -> dialogo : Cancelar
+    trading -> Persona : «Orden cancelada» (región viva)
+  end
+end
+@enduml

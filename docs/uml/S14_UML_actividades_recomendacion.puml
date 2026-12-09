@@ -1,0 +1,54 @@
+@startuml S14_UML_actividades_recomendacion
+' Actividades: de las señales a la decisión de la persona en Recomendaciones (Spec W14 G.4, T-124).
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+title Recomendación: regla, fuerza y decisión
+
+start
+:Leer 05 (clasificadores), 06 (regresión) y 10 (mercado);
+partition "Señales por activo" {
+  :Consenso de los 18 modelos
+  (empate: prob. media ≥ umbral);
+  :Mediana a 30 sesiones frente al último precio;
+  :Variación de un mes;
+}
+if (¿hay al menos dos señales?) then (sí)
+  if (¿las disponibles se contradicen 1 a 1?) then (sí)
+    :Sin recomendación
+    (nunca «mantener»);
+    stop
+  else (no)
+    :Dirección = la que sostienen 2 de 3
+    (SUBE ▲ o BAJA ▼);
+  endif
+else (no)
+  :Sin recomendación;
+  stop
+endif
+:Fuerza según acuerdo (3 o 2) y si la banda p10–p90
+incluye el precio actual (alta, media o baja);
+:Listar las señales en contra;
+if (¿perfil de riesgo y volatilidad > umbral del perfil?) then (sí)
+  :Aviso «fuera de tu perfil»
+  (la dirección no cambia);
+endif
+:Mostrar la tarjeta (pendiente);
+if (Decisión de la persona) then (Aceptar)
+  :Agregar el activo a la watchlist;
+  :Guardar «aceptada» en eia_reco (modo y corte);
+  :Ofrecer «Llevar a Trading» (?t= y ?lado=);
+  if (¿Llevar a Trading?) then (sí)
+    :Orden prellenada, siempre con confirmación;
+  endif
+else (Descartar)
+  :Guardar «descartada» en eia_reco;
+endif
+:Aviso con «Deshacer» (10 s; tecla Z);
+if (¿Deshacer?) then (sí)
+  :Volver al estado anterior
+  (y a la watchlist de antes);
+endif
+stop
+@enduml

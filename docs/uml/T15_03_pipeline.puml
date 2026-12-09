@@ -1,0 +1,37 @@
+@startuml T15_pipeline
+title TG15 · Pipeline de datos
+
+start
+
+:M1 · noticias y calidad
+11_noticias_calidad.json;
+
+:M2 · sentimiento y señal
+12_senal_texto.json;
+
+fork
+  :T9 · clustering de activos
+  14_clustering_activos.json;
+fork again
+  :T10 · series de tiempo
+  15_series_tiempo.json;
+fork again
+  :T11 · grafo de correlación
+  16_grafo_correlacion.json;
+fork again
+  :T14 · interpretabilidad
+  17_interpretabilidad.json;
+end fork
+
+:M4 · clustering de carteras
+13_clustering_carteras.json;
+
+:M3 · regla de cuatro señales
+18_regla_cuatro_senales.json;
+
+:Verificación de contratos
+python py/verificar_t15.py;
+
+stop
+
+@enduml

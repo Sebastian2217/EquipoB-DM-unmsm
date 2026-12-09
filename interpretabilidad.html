@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="interpretabilidad.titulo_pagina">Interpretabilidad del modelo · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+<link rel="alternate" hreflang="es-PE" href="interpretabilidad.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="interpretabilidad.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="interpretabilidad.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="interpretabilidad.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="interpretabilidad.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="interpretabilidad.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="interpretabilidad.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="interpretabilidad.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="interpretabilidad.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="interpretabilidad.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="interpretabilidad.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="interpretabilidad.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="interpretabilidad.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="interpretabilidad.html"></head>
+<body data-page="interpretabilidad">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="interpretabilidad.titulo">Interpretabilidad del modelo</h1>
+<p class="sub" data-i18n="interpretabilidad.sub">Qué características pesan en la predicción y cuánto se pierde al barajarlas. Un modelo explicable no es, por sí solo, un buen modelo.</p>
+<p class="aviso" role="note"></p>
+<section class="card" id="estado" hidden></section>
+
+<section class="grid" id="tarjetas" aria-label="Métricas del modelo"></section>
+
+<div id="coef-grafico"></div>
+<div id="imp-grafico"></div>
+
+<section class="card" aria-labelledby="h-referencias">
+  <h2 id="h-referencias" data-i18n="interpretabilidad.referencias_titulo">Referencias ingenuas</h2>
+  <p class="mut" data-i18n="interpretabilidad.referencias_ayuda">Dos reglas sin aprendizaje. Si el modelo no las supera, su valor es explicativo, no predictivo.</p>
+  <div id="referencias"></div>
+</section>
+
+<section class="card" aria-labelledby="h-metodo">
+  <h2 id="h-metodo" data-i18n="interpretabilidad.metodo_titulo">Nota metodológica</h2>
+  <div id="metodo"></div>
+</section>
+
+<section class="card" aria-labelledby="h-lectura">
+  <h2 id="h-lectura" data-i18n="interpretabilidad.lectura_titulo">Cómo leerlo</h2>
+  <ul id="lectura"></ul>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="js/interpretabilidad.js"></script>
+</main></body></html>

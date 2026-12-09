@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="clustering_activos.titulo_pagina">Clustering de activos · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+<link rel="alternate" hreflang="es-PE" href="clustering_activos.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="clustering_activos.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="clustering_activos.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="clustering_activos.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="clustering_activos.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="clustering_activos.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="clustering_activos.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="clustering_activos.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="clustering_activos.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="clustering_activos.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="clustering_activos.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="clustering_activos.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="clustering_activos.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="clustering_activos.html"></head>
+<body data-page="clustering_activos">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="clustering_activos.titulo">Clustering de activos</h1>
+<p class="sub" data-i18n="clustering_activos.sub">Grupos de activos que se mueven parecido, con un dendrograma y métricas de separación.</p>
+<p class="aviso" role="note"></p>
+<section class="card" id="estado" hidden></section>
+
+<section class="grid" id="tarjetas" aria-label="Métricas del agrupamiento"></section>
+
+<div class="dos-col">
+  <div id="dendro"></div>
+  <section class="card" aria-labelledby="h-grupos">
+    <h2 id="h-grupos" data-i18n="clustering_activos.grupos_titulo">Grupos al corte</h2>
+    <p class="mut" data-i18n="clustering_activos.grupos_ayuda">Cada grupo reúne activos cuya distancia es menor que el corte. Los grupos son una partición exacta del universo.</p>
+    <div id="grupos"></div>
+  </section>
+</div>
+
+<section class="card" aria-labelledby="h-sensibilidad">
+  <h2 id="h-sensibilidad" data-i18n="clustering_activos.sensibilidad_titulo">Sensibilidad del corte</h2>
+  <p class="mut" data-i18n="clustering_activos.sensibilidad_ayuda">El mismo árbol cortado a distintas alturas. Menos grupos no siempre significa mejor diversificación.</p>
+  <div id="sensibilidad"></div>
+</section>
+
+<section class="card" aria-labelledby="h-referencias">
+  <h2 id="h-referencias" data-i18n="clustering_activos.referencias_titulo">Referencias ingenuas</h2>
+  <div id="referencias"></div>
+</section>
+
+<section class="card" aria-labelledby="h-lectura">
+  <h2 id="h-lectura" data-i18n="clustering_activos.lectura_titulo">Cómo leerlo</h2>
+  <ul id="lectura"></ul>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="js/clustering_activos.js"></script>
+</main></body></html>

@@ -1,0 +1,86 @@
+@startuml S14_UML_componentes
+' Componentes de Ernesto Investing AI (Spec W14 G.7.6). HTML + CSS + JS sin compilación: cada página carga el núcleo
+' (js/common.js) y su módulo; los datos son JSON estáticos publicados en GitHub Pages; el pipeline los actualiza.
+skinparam componentBackgroundColor white
+skinparam packageBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam nodeBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+title Ernesto Investing AI — componentes (Semana 14)
+
+node "Navegador (escritorio o móvil)" {
+  package "Páginas HTML (18)" as paginas {
+    [index.html … recomendaciones.html … acerca.html] as html
+    [404.html] as p404
+  }
+  package "Núcleo" {
+    [js/common.js\nEIA: estado, rutas, i18n, shell,\naceleradores, deshacer, PWA] as nucleo
+    [css/styles.css] as css
+    [assets/iconos.svg] as sprite
+  }
+  package "Módulos de página" {
+    [dashboard.js · activo.js · comparador.js] as mercado
+    [watchlist.js · ordenes.js] as vigilancia
+    [clasificacion.js · regresion.js] as modelos
+    [recomendaciones.js] as reco
+    [optimizador.js · portafolios.js · backtesting.js] as cartera
+    [trading.js · leaderboard.js] as operacion
+    [perfil.js · configuracion.js · ayuda.js · acerca.js] as cuenta
+  }
+  package "js/lib (pura, probada en Node)" as lib {
+    [mercado · estadistica · markowitz\nnsga2 · nsga3 · backtest · almacen] as libs
+  }
+  [js/workers\n(optimizador, backtest)] as workers
+  [js/a11y\n(panel, voz, cámara, sonificación)] as a11y
+  [sw.js\n(cascarón sin conexión)] as sw
+  database "localStorage\n(eia_*)" as almacen
+  [ECharts 5.5.1 (CDN)] as echarts
+  [MediaPipe 1.2.3 (bajo demanda)] as mediapipe
+}
+
+cloud "GitHub Pages" {
+  database "data/ (Modo profesor)\n01…13 JSON" as data
+  database "data_real/ (Modo real)\nmeta, cortes, precios" as datareal
+  [locales/ (13 idiomas)] as locales
+  [manifest.webmanifest] as manifest
+}
+
+node "GitHub Actions" {
+  [actualizar-datos.yml\n(bot diario)] as bot
+  [qa.yml\n(pruebas, secretos, E2E)] as qa
+}
+node "pipeline/ (Python)" as pipeline
+
+html --> nucleo
+html --> css
+p404 --> nucleo
+nucleo --> sprite
+mercado ..> nucleo
+vigilancia ..> nucleo
+modelos ..> nucleo
+reco ..> nucleo
+cartera ..> nucleo
+operacion ..> nucleo
+cuenta ..> nucleo
+mercado --> libs
+cartera --> libs
+cuenta --> libs
+cartera --> workers
+nucleo --> a11y : carga bajo demanda
+a11y --> mediapipe
+mercado --> echarts
+modelos --> echarts
+cartera --> echarts
+nucleo --> almacen : EIA.estado
+nucleo --> data : fetch JSON
+nucleo --> datareal : fetch JSON
+nucleo --> locales
+nucleo --> sw : register
+sw --> data : red primero
+sw --> paginas : cascarón
+html --> manifest
+bot --> pipeline : ejecuta
+pipeline --> datareal : publica y valida
+qa --> paginas : Playwright + axe
+@enduml

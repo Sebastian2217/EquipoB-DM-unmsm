@@ -1,5 +1,7 @@
 # PROMPTS_USADOS
 
+> **Nota de la entrega TG15 (Equipo B, Minería de Datos – FISI80):** este registro documenta la construcción del sistema base por el Equipo A en IHC 2026-II. La adaptación y la entrega del TG15 corresponden al Equipo B.
+
 Prompts **literales** que el Equipo A usó con herramientas de IA para construir **Ernesto Investing AI** (IHC 2026-II, FISI-UNMSM), según el entregable 5 de la guía (§6.2) y la regla de integridad de §6.3: todo lo asistido por IA se ejecutó, se verificó y se declara.
 
 Este archivo se genera con `node tools/compilar_prompts.mjs` a partir de los registros que cada herramienta llevó durante el trabajo (`docs/ia/prompts/OP.md`, `CC.md` y `CX.md`). Cada entrada se copia sin cambios, en orden cronológico (hora de Lima). Las entradas sin hora registrada conservan su orden y se marcan así.

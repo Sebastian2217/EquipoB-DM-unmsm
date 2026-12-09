@@ -1,0 +1,72 @@
+@startuml T15_clases
+title TG15 · Clases y relaciones de lectura
+
+skinparam classAttributeIconSize 0
+
+class EIA <<núcleo>> {
+  +datos(ruta, {modo})
+  +modulo({id, fuente, cargar, pintar})
+  +t(clave, params)
+  +fmt.pct(valor, decimales, opciones)
+  +ui.tabla(cfg)
+  +ui.grafico(cfg)
+  +ui.segmentado(destino, cfg)
+}
+
+class "Módulo de página" as Modulo {
+  +id
+  +fuente: "t15"
+  +cargar(): Promise<Datos>
+  +pintar(datos)
+  +modeloVista(datos): Objeto
+}
+
+class "Contrato JSON" as Contrato {
+  +fecha
+  +metodo
+  +metricas
+  +lectura
+  +limites
+}
+
+class Cartera {
+  +nombre
+  +activos
+  +grupos
+  +ENC
+  +peso_mayor_grupo
+  +peso_2_mayores
+  +DR
+}
+
+class Senal {
+  +ticker
+  +prob_texto
+  +n_docs
+  +confianza
+  +senal
+}
+
+class Grafo {
+  +nodos
+  +aristas
+  +comunidades
+  +resumen
+}
+
+class Serie {
+  +ticker
+  +mae_modelo
+  +mae_persistencia
+  +mejora_mae_pct
+  +cobertura_banda
+}
+
+Modulo ..> EIA : usa
+Modulo --> Contrato : lee
+Contrato *-- Cartera
+Contrato *-- Senal
+Contrato *-- Grafo
+Contrato *-- Serie
+
+@enduml

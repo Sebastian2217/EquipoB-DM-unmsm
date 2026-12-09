@@ -1,0 +1,84 @@
+@startuml S14_UML_casos_de_uso
+' Casos de uso de Ernesto Investing AI (Spec W14 G.7.6), agrupados por los bloques de la Spec (G.4).
+skinparam usecaseBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam packageBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+left to right direction
+title Ernesto Investing AI — casos de uso
+
+actor "Persona que aprende\na invertir" as persona
+actor "Docente" as docente
+actor "Bot de datos\n(GitHub Actions)" as bot
+
+rectangle "Ernesto Investing AI (PWA)" {
+  package "Mercado" {
+    usecase "Ver el mercado\n(velas, volumen, rangos)" as UC1
+    usecase "Ver el detalle de un activo" as UC2
+    usecase "Comparar activos" as UC3
+  }
+  package "Vigilancia" {
+    usecase "Seguir activos en la watchlist\n(ordenar, deshacer)" as UC4
+    usecase "Crear y editar alertas" as UC5
+    usecase "Revisar notificaciones" as UC6
+  }
+  package "Modelos" {
+    usecase "Ver clasificación SUBE/BAJA\ncon probabilidad" as UC7
+    usecase "Ver regresión a 30 sesiones\ncon banda" as UC8
+  }
+  package "Recomendaciones" {
+    usecase "Aceptar o descartar\nuna recomendación" as UC9
+  }
+  package "Cartera" {
+    usecase "Explorar el optimizador" as UC10
+    usecase "Elegir un portafolio\npor nivel de riesgo" as UC11
+    usecase "Revisar el backtesting" as UC12
+  }
+  package "Operación" {
+    usecase "Hacer una orden simulada" as UC13
+    usecase "Ver el historial y la liga" as UC14
+  }
+  package "Cuenta" {
+    usecase "Definir el perfil de riesgo" as UC15
+    usecase "Elegir idioma, zona y tema" as UC16
+    usecase "Exportar, importar o borrar\nsus datos" as UC17
+    usecase "Instalar la app y usarla\nsin conexión" as UC18
+  }
+  usecase "Compartir o guardar una vista\n(Copiar enlace)" as UC19
+  usecase "Cambiar entre Modo profesor\ny Modo real" as UC20
+  usecase "Usar atajos, voz o cámara\n(accesibilidad)" as UC21
+}
+
+persona --> UC1
+persona --> UC2
+persona --> UC3
+persona --> UC4
+persona --> UC5
+persona --> UC6
+persona --> UC7
+persona --> UC8
+persona --> UC9
+persona --> UC10
+persona --> UC11
+persona --> UC12
+persona --> UC13
+persona --> UC14
+persona --> UC15
+persona --> UC16
+persona --> UC17
+persona --> UC18
+persona --> UC19
+persona --> UC20
+persona --> UC21
+docente --> UC20
+docente --> UC19
+bot --> UC20 : publica datos reales\nal cierre
+
+UC9 ..> UC4 : <<include>>\naceptar agrega
+UC9 ..> UC13 : <<extend>>\nLlevar a Trading
+UC11 ..> UC13 : <<extend>>\nLlevar a Trading
+UC5 ..> UC6 : <<include>>\nal dispararse
+UC9 ..> UC15 : <<extend>>\naviso por perfil
+@enduml

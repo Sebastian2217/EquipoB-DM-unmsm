@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="noticias.titulo_pagina">Noticias y señal de texto · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+<link rel="alternate" hreflang="es-PE" href="noticias.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="noticias.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="noticias.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="noticias.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="noticias.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="noticias.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="noticias.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="noticias.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="noticias.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="noticias.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="noticias.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="noticias.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="noticias.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="noticias.html"></head>
+<body data-page="noticias">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="noticias.titulo">Noticias y señal de texto</h1>
+<p class="sub" data-i18n="noticias.sub">De dónde salen las noticias, cuánto se repiten y qué señales producen los modelos de texto.</p>
+<p class="aviso" role="note"></p>
+<section class="card" id="estado" hidden></section>
+
+<section class="grid" id="tarjetas" aria-label="Resumen del corpus"></section>
+
+<section class="card" aria-labelledby="h-activos">
+  <h2 id="h-activos" data-i18n="noticias.activos_titulo">Cobertura por activo</h2>
+  <p class="mut" data-i18n="noticias.activos_ayuda">Documentos recogidos, únicos y fuentes por activo. La marca de baja confianza usa palabras y símbolos, no solo color.</p>
+  <div id="tabla-activos"></div>
+</section>
+
+<section class="card" aria-labelledby="h-casi">
+  <h2 id="h-casi" data-i18n="noticias.casi_titulo">Casi duplicados</h2>
+  <p class="mut" data-i18n="noticias.casi_ayuda">Pares de textos con coseno cercano a uno: se conservan para medir la repetición, no para entrenar dos veces la misma noticia.</p>
+  <div id="casi"></div>
+</section>
+
+<section class="card" aria-labelledby="h-motores">
+  <h2 id="h-motores" data-i18n="noticias.motores_titulo">Comparación de motores de sentimiento</h2>
+  <p class="mut" data-i18n="noticias.motores_ayuda">Cada motor se evalúa sobre las mismas etiquetas. La cobertura no es cien: lo que el motor no clasifica queda fuera de su exactitud.</p>
+  <div id="motores"></div>
+</section>
+
+<section class="card" aria-labelledby="h-senal">
+  <h2 id="h-senal" data-i18n="noticias.senal_titulo">Señal de texto por activo</h2>
+  <p class="mut" data-i18n="noticias.senal_ayuda">Probabilidad de texto, documentos que la sostienen y confianza. Solo hay dos señales: SUBE o BAJA.</p>
+  <div id="senal"></div>
+</section>
+
+<section class="card" aria-labelledby="h-ablacion">
+  <h2 id="h-ablacion" data-i18n="noticias.ablacion_titulo">Ablación de palabras del activo</h2>
+  <p id="ablacion"></p>
+</section>
+
+<section class="card" aria-labelledby="h-regla">
+  <h2 id="h-regla" data-i18n="noticias.regla_titulo">Regla de cuatro señales</h2>
+  <p class="mut" data-i18n="noticias.regla_ayuda">Tres votos vienen de los modelos de la línea base y el cuarto de la señal de texto. La fuerza (apoyo) cuenta cuántas señales coinciden con la dirección final.</p>
+  <div id="regla"></div>
+  <p id="permutacion" class="mut"></p>
+  <p id="regla-lectura" class="mut"></p>
+</section>
+
+<section class="card" aria-labelledby="h-refs">
+  <h2 id="h-refs" data-i18n="noticias.refs_titulo">Referencias ingenuas</h2>
+  <p class="mut" data-i18n="noticias.refs_ayuda">Tres comparaciones sin aprendizaje: el corpus sin deduplicar, la clase mayoritaria y la regla de tres señales.</p>
+  <div id="referencias"></div>
+</section>
+
+<section class="card" aria-labelledby="h-prospectiva">
+  <h2 id="h-prospectiva" data-i18n="noticias.prospectiva_titulo">Validación prospectiva</h2>
+  <div id="prospectiva"></div>
+</section>
+
+<section class="card" aria-labelledby="h-limites">
+  <h2 id="h-limites" data-i18n="noticias.limites_titulo">Límites declarados</h2>
+  <ul id="limites"></ul>
+</section>
+<script src="js/noticias.js"></script>
+</main></body></html>

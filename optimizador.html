@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="optimizador.titulo_pagina">Optimizador: Markowitz, NSGA-II y NSGA-III · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="optimizador.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="optimizador.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="optimizador.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="optimizador.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="optimizador.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="optimizador.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="optimizador.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="optimizador.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="optimizador.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="optimizador.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="optimizador.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="optimizador.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="optimizador.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="optimizador.html">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script></head>
+<body data-page="optimizador">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="optimizador.titulo">Optimizador de portafolios</h1>
+<p class="sub" data-i18n="optimizador.sub">Cada punto es una cartera posible: más a la derecha, más riesgo; más arriba, más retorno esperado.</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
+<div id="ficha"></div>
+
+<section class="card" id="corte-real" hidden>
+  <label for="corte" data-i18n="comun.corte_rotulo">Fecha de corte de los modelos</label>
+  <select id="corte"></select>
+</section>
+
+<section class="card" aria-labelledby="h-controles">
+  <h2 id="h-controles" data-i18n="optimizador.controles">Qué se muestra</h2>
+  <div class="row">
+    <label class="casilla"><input type="checkbox" id="ver-markowitz" checked> <span data-i18n="optimizador.ver_markowitz">Curva de Markowitz</span></label>
+    <label class="casilla"><input type="checkbox" id="ver-nsga2" checked> <span data-i18n="optimizador.ver_nsga2">Frente NSGA-II</span></label>
+    <label class="casilla"><input type="checkbox" id="ver-nsga3" checked> <span data-i18n="optimizador.ver_nsga3">Frente NSGA-III</span></label>
+  </div>
+  <div><span class="rotulo" data-i18n="optimizador.curva">Curva de Markowitz</span><div id="curva"></div></div>
+  <p id="ayuda-teclado" class="mut" data-i18n="optimizador.ayuda_teclado">Con el foco en el gráfico: flechas izquierda y derecha recorren los puntos de una serie, arriba y abajo cambian de serie, Enter muestra su composición.</p>
+  <p class="mut" data-i18n="optimizador.ayuda_zoom">Para separar puntos que se tapan, acércate con dos dedos sobre el gráfico (o Ctrl y la rueda del ratón); también puedes elegirlos desde la tabla.</p>
+</section>
+
+<div class="dos-col">
+  <div id="grafico"></div>
+  <section class="card" id="composicion" tabindex="-1" aria-labelledby="h-composicion" aria-live="polite"></section>
+</div>
+
+<section class="card" id="recalculo" aria-labelledby="h-recalculo">
+  <h2 id="h-recalculo" data-i18n="optimizador.recalculo_titulo">Recalcular con otras fechas</h2>
+  <p data-i18n="optimizador.recalculo_profesor">En el Modo DataLab las fronteras se leen del archivo del curso y no se recalculan. El recálculo en tu navegador está disponible en el Modo real.</p>
+  <button type="button" id="recalcular" disabled data-i18n="optimizador.recalcular">Recalcular en mi navegador</button>
+</section>
+
+<section class="card" id="explicacion"></section>
+<section class="card" id="elegibles"></section>
+<script src="js/optimizador.js"></script>
+</main></body></html>

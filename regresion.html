@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="regresion.titulo_pagina">Regresión de precios a 30 sesiones · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="regresion.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="regresion.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="regresion.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="regresion.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="regresion.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="regresion.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="regresion.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="regresion.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="regresion.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="regresion.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="regresion.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="regresion.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="regresion.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="regresion.html">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script></head>
+<body data-page="regresion">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="regresion.titulo">Regresión de precios a 30 sesiones</h1>
+<p class="sub" data-i18n="regresion.sub">¿Hacia dónde podría ir el precio? Cada modelo proyecta un camino; la banda muestra cuánto discrepan.</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
+<p class="acciones-vista"><button type="button" class="btn-enlace" data-copiar-enlace data-i18n-attr="title=shell.copiar_enlace_titulo" title="Copiar el enlace de esta vista, con su activo, filtros y periodo"><span data-i18n="shell.copiar_enlace">Copiar enlace</span></button></p><!-- la URL lleva el estado de la vista (Spec W14 G.5.2) -->
+<div id="ficha"></div>
+
+<section class="card" id="corte-real" hidden>
+  <label for="corte" data-i18n="comun.corte_rotulo">Fecha de corte de los modelos</label>
+  <select id="corte"></select>
+</section>
+
+<section class="card" aria-labelledby="h-controles">
+  <h2 id="h-controles" data-i18n="regresion.controles">Activo y modelos</h2>
+  <div class="row">
+    <div><label for="activo" data-i18n="comun.activo">Activo</label>
+      <div class="fila-chips"><select id="activo"></select><button type="button" id="estrella" class="estrella" aria-pressed="false"><span aria-hidden="true">☆</span></button></div></div>
+    <div><span class="rotulo" data-i18n="comun.familia">Familia</span><div id="filtro-familia"></div></div>
+    <div><span class="rotulo" data-i18n="regresion.ventana">Historia</span><div id="ventana"></div></div>
+  </div>
+  <div class="row">
+    <label class="casilla"><input type="checkbox" id="solo-watchlist"> <span data-i18n="regresion.solo_watchlist">Solo mi watchlist</span></label>
+    <label class="casilla"><input type="checkbox" id="ver-banda" checked> <span data-i18n="regresion.ver_banda">Banda p10–p90 de los modelos</span></label>
+    <label class="casilla"><input type="checkbox" id="ver-cono" checked> <span data-i18n="regresion.ver_cono">Cono de volatilidad</span></label>
+  </div>
+  <details id="modelos-visibles"><summary data-i18n="regresion.modelos_visibles">Modelos visibles</summary><div id="lista-modelos" class="lista-casillas"></div></details>
+  <p id="contador" class="mut" role="status"></p>
+</section>
+
+<div class="dos-col">
+  <div id="grafico"></div>
+  <section class="card" id="retorno" aria-live="polite"></section>
+</div>
+
+<section class="card" id="verificacion"></section>
+
+<section class="card" aria-labelledby="h-metricas">
+  <h2 id="h-metricas" data-i18n="regresion.metricas_titulo">Métricas por modelo</h2>
+  <p class="mut" data-i18n="regresion.metricas_ayuda">Elige un modelo para resaltar su línea en el gráfico. Los encabezados ordenan la tabla.</p>
+  <div id="metricas"></div>
+  <dl class="definiciones">
+    <dt data-i18n="regresion.col_mape">MAPE</dt><dd data-i18n="regresion.def_mape">Error porcentual medio del precio a fin de horizonte. Menos es mejor.</dd>
+    <dt data-i18n="regresion.col_mae">MAE</dt><dd data-i18n="regresion.def_mae">Error medio del retorno del horizonte, en puntos porcentuales.</dd>
+    <dt data-i18n="regresion.col_rmse">RMSE</dt><dd data-i18n="regresion.def_rmse">Como el MAE, pero castiga más los errores grandes.</dd>
+    <dt data-i18n="regresion.col_r2">R² de retornos</dt><dd data-i18n="regresion.def_r2">Qué parte de la variación de los retornos explica el modelo: cero es nada y uno es todo.</dd>
+    <dt data-i18n="regresion.col_mejora">Mejora frente a la persistencia</dt><dd data-i18n="regresion.def_mejora">Cuánto reduce el MAPE frente a suponer que el precio no cambia. Positivo: el modelo aporta algo.</dd>
+  </dl>
+</section>
+<script src="js/regresion.js"></script>
+</main></body></html>

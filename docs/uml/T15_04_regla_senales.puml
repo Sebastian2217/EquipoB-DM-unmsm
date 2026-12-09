@@ -1,0 +1,30 @@
+@startuml T15_regla_senales
+title TG15 · Regla de cuatro señales
+
+start
+
+:Cuatro votos:
+clasificadores, regresión,
+tendencia y texto;
+
+switch (¿Cuántos votos SUBE?)
+case (3 o 4)
+  :Recomendación SUBE;
+case (2)
+  :Decide la señal de clasificadores;
+case (0 o 1)
+  :Recomendación BAJA;
+endswitch
+
+:Apoyo = votos que sostienen
+la dirección final;
+
+:Permutación con 2 000 barajadas
+p = 1,000 en el corte;
+
+:La decisión final es humana
+(no ejecuta órdenes);
+
+stop
+
+@enduml

@@ -1,0 +1,48 @@
+@startuml S14_UML_secuencia_ruta
+' Secuencia: cambiar de activo en el Dashboard y volver con Atrás (Spec W14 G.5.2, prompt P04).
+' Cambiar de recurso crea historial (pushState); Atrás vuelve a pintar desde la URL, enfoca el h1 y anuncia el título.
+skinparam participantBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+title Cambiar de activo y volver con Atrás
+
+actor Persona
+participant "Navegador\n(historial)" as nav
+participant "dashboard.js" as dash
+participant "EIA.ruta\n(js/common.js)" as ruta
+participant "EIA.estado\n(localStorage)" as estado
+participant "Lector de pantalla\n(región viva)" as sr
+
+Persona -> dash : elige NVDA en «Activo»
+dash -> ruta : EIA.setActivo("NVDA")
+ruta -> nav : pushState(?t=NVDA&rango=…)
+note right of nav : nueva entrada:\nAtrás vuelve al activo anterior
+ruta -> estado : eia_activo = NVDA
+dash -> dash : pintar gráfico y tabla
+dash -> ruta : titulo("NVDA") → «NVDA · Dashboard · …»
+dash -> sr : «NVDA seleccionado»
+
+Persona -> dash : cambia el rango a 3 meses
+dash -> ruta : vista.escribir({rango: "3m"})
+ruta -> nav : replaceState(?t=NVDA&rango=3m)
+note right of nav : refinar no llena el historial
+
+Persona -> nav : Atrás
+nav -> ruta : popstate
+alt la consulta cambió (no es solo un #fragmento)
+  ruta -> dash : correr(false): pintar desde la URL
+  dash -> ruta : EIA.ruta.activo(lista) → AAPL
+  ruta -> estado : eia_activo = AAPL
+  ruta -> ruta : enfocar(<h1>)
+  ruta -> sr : anunciar(document.title)
+else solo cambió el fragmento
+  ruta -> ruta : no repinta
+end
+
+Persona -> nav : abre ?t=NOEXISTE
+nav -> dash : carga
+dash -> ruta : EIA.ruta.activo(lista)
+ruta -> dash : aviso «No encontramos lo que pediste»\ncon Dashboard y buscador
+ruta -> nav : replaceState(?t=<activo válido>)
+@enduml

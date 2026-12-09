@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="grafo_correlacion.titulo_pagina">Grafo de correlación · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+<link rel="alternate" hreflang="es-PE" href="grafo_correlacion.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="grafo_correlacion.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="grafo_correlacion.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="grafo_correlacion.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="grafo_correlacion.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="grafo_correlacion.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="grafo_correlacion.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="grafo_correlacion.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="grafo_correlacion.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="grafo_correlacion.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="grafo_correlacion.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="grafo_correlacion.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="grafo_correlacion.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="grafo_correlacion.html"></head>
+<body data-page="grafo_correlacion">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="grafo_correlacion.titulo">Grafo de correlación</h1>
+<p class="sub" data-i18n="grafo_correlacion.sub">Qué activos se conectan con qué fuerza, quién hace de puente y cómo cambia el dibujo al mover el umbral.</p>
+<p class="aviso" role="note"></p>
+<section class="card" id="estado" hidden></section>
+
+<div id="grafo"></div>
+
+<section class="grid" id="tarjetas" aria-label="Resumen del grafo"></section>
+
+<section class="card" aria-labelledby="h-nodos">
+  <h2 id="h-nodos" data-i18n="grafo_correlacion.nodos_titulo">Nodos y centralidad</h2>
+  <p class="mut" data-i18n="grafo_correlacion.nodos_ayuda">Grado, fuerza e intermediación. Un nodo con intermediación alta es un puente entre comunidades.</p>
+  <div id="nodos"></div>
+</section>
+
+<section class="card" aria-labelledby="h-comunidades">
+  <h2 id="h-comunidades" data-i18n="grafo_correlacion.comunidades_titulo">Comunidades detectadas</h2>
+  <div id="comunidades"></div>
+</section>
+
+<section class="card" aria-labelledby="h-umbral">
+  <h2 id="h-umbral" data-i18n="grafo_correlacion.umbral_titulo">Sensibilidad del umbral</h2>
+  <p class="mut" data-i18n="grafo_correlacion.umbral_ayuda">El número de aristas se recalcula desde la matriz de correlación y se compara con el archivo.</p>
+  <div id="selector-umbral"></div>
+  <div id="tabla-umbral"></div>
+</section>
+
+<section class="card" aria-labelledby="h-referencias">
+  <h2 id="h-referencias" data-i18n="grafo_correlacion.referencias_titulo">Referencia ingenua</h2>
+  <div id="referencias"></div>
+</section>
+
+<section class="card" aria-labelledby="h-lectura">
+  <h2 id="h-lectura" data-i18n="grafo_correlacion.lectura_titulo">Cómo leerlo</h2>
+  <ul id="lectura"></ul>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="js/grafo_correlacion.js"></script>
+</main></body></html>

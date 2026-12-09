@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="trading.titulo_pagina">Trading simulado · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="trading.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="trading.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="trading.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="trading.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="trading.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="trading.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="trading.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="trading.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="trading.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="trading.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="trading.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="trading.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="trading.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="trading.html"></head>
+<body data-page="trading">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="trading.titulo">Trading simulado</h1>
+<p class="sub" data-i18n="trading.sub">Órdenes a mercado al último precio. El efectivo y las posiciones se guardan solo en este navegador.</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
+<div class="grid" id="resumen"></div>
+<section class="card" id="aplicado" hidden></section>
+
+<section class="card" aria-labelledby="h-orden">
+  <h2 id="h-orden" data-i18n="trading.orden_titulo">Nueva orden</h2>
+  <form id="form-orden" novalidate>
+    <p id="orden-alerta" class="err" role="alert"></p>
+    <div class="row">
+      <div><label for="orden-activo" data-i18n="comun.activo">Activo</label>
+        <select id="orden-activo" aria-describedby="precio-actual orden-activo-error"></select>
+        <p id="orden-activo-error" class="err"></p></div>
+      <fieldset class="lado"><legend data-i18n="trading.lado">Operación</legend>
+        <label class="casilla"><input type="radio" name="lado" value="C" checked> <span data-i18n="trading.comprar">Comprar</span></label>
+        <label class="casilla"><input type="radio" name="lado" value="V"> <span data-i18n="trading.vender">Vender</span></label></fieldset>
+      <div><label for="orden-cantidad" data-i18n="trading.cantidad">Cantidad de acciones</label>
+        <input id="orden-cantidad" type="number" min="1" step="1" inputmode="numeric" aria-describedby="orden-cantidad-error vista-previa">
+        <p id="orden-cantidad-error" class="err"></p></div>
+    </div>
+    <p id="precio-actual" class="mut"></p>
+    <p id="vista-previa" role="status" class="vista-previa"></p>
+    <p class="acciones"><button type="submit" class="primary" data-i18n="trading.enviar">Enviar orden</button>
+      <button type="button" id="reiniciar" data-i18n="trading.reiniciar">Reiniciar demo</button></p>
+  </form>
+</section>
+
+<section class="card" aria-labelledby="h-posiciones">
+  <h2 id="h-posiciones" data-i18n="trading.posiciones_titulo">Posiciones</h2>
+  <div id="posiciones"></div>
+</section>
+<section class="card" aria-labelledby="h-historial">
+  <h2 id="h-historial" data-i18n="trading.historial_titulo">Historial de órdenes</h2>
+  <div id="historial"></div>
+  <p><a href="ordenes.html" data-i18n="trading.ver_historial">Ver el historial completo</a></p>
+</section>
+<script src="js/trading.js"></script>
+</main></body></html>

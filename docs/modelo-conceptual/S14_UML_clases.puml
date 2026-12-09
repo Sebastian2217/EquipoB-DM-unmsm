@@ -1,0 +1,252 @@
+@startuml S14_UML_clases
+' Modelo conceptual de Ernesto Investing AI (Spec W14 G.5.1, T-126). Clases del dominio, no del código: cada una es un
+' concepto que la persona ve y nombra en la interfaz con el rótulo del glosario (docs/modelo-conceptual/glosario.md).
+' Cuerpos blancos, como el material de referencia del docente. Se renderiza en local con plantuml.jar (T-128).
+skinparam classBackgroundColor white
+skinparam classBorderColor #333333
+skinparam classHeaderBackgroundColor white
+skinparam packageBackgroundColor white
+skinparam packageBorderColor #777777
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam linetype ortho
+hide empty members
+title Ernesto Investing AI — modelo conceptual (Semana 14)
+
+package "Datos" {
+  class ModoDeDatos {
+    nombre : profesor | real
+    fechaCorte : fecha
+    disponible : booleano
+    --
+    elegir()
+  }
+  class Corte {
+    fecha : fecha
+    --
+    elegir()
+  }
+}
+
+package "Mercado" {
+  class Activo {
+    ticker : texto
+    nombre : texto
+    grupo : texto
+    ultimo : USD
+    variacion1Sesion : %
+    variacion1Mes : %
+    volatilidadAnual : %
+    betaSPY : número
+    --
+    verDetalle()
+    comparar()
+  }
+  class Vela {
+    fecha : sesión
+    apertura, maximo, minimo, cierre : USD
+    volumen : número
+  }
+  class SerieDePrecios {
+    fechas : sesión[]
+    cierres : USD[]
+    --
+    rango(sesiones)
+  }
+}
+
+package "Modelos" {
+  class ModeloClasificador {
+    nombre : texto
+    familia : ML | DL
+    exactitud : %
+    auc : número
+    --
+    matrizConfusion()
+  }
+  class PrediccionSubeBaja {
+    probSube : 0..1
+    senal : SUBE | BAJA
+  }
+  class Consenso {
+    votosSube : entero
+    votosBaja : entero
+    probMedia : 0..1
+    senal : SUBE | BAJA
+    confianza : alta | media | baja
+  }
+  class ModeloRegresor {
+    nombre : texto
+    familia : ML | DL
+    mae, rmse : USD
+  }
+  class PronosticoRegresion {
+    horizonte : 30 sesiones
+    mediana : USD[]
+    bandaP10, bandaP90 : USD[]
+    retornoProyectado : %
+  }
+}
+
+package "Recomendaciones" {
+  class Recomendacion {
+    direccion : SUBE | BAJA
+    fuerza : alta | media | baja
+    estado : pendiente | aceptada | descartada
+    corte : fecha
+    --
+    aceptar()
+    descartar()
+    deshacer()
+  }
+  class Senal {
+    tipo : clasificadores | regresion | tendencia
+    direccion : SUBE | BAJA
+  }
+  class PerfilDeRiesgo {
+    nivel : Conservador | Moderado | Agresivo
+    puntos : entero
+    --
+    umbralVolatilidad()
+  }
+}
+
+package "Vigilancia" {
+  class Watchlist {
+    activos : lista ordenada
+    --
+    agregar()
+    quitar()
+    mover()
+    deshacer()
+  }
+  class Alerta {
+    tipo : precio_sobre | precio_bajo | var_1d_mayor | var_1d_menor
+    umbral : número
+    activa : booleano
+    creada : instante
+    --
+    editar()
+    borrar()
+    estaDisparada()
+  }
+  class Notificacion {
+    tipo : alerta | orden | lote
+    fecha : instante
+    leida : booleano
+    --
+    borrar()
+    marcarLeida()
+  }
+}
+
+package "Cartera" {
+  class Cartera {
+    pesos : activo → %
+    retornoEsperado : %
+    volatilidad : %
+    cvar95 : %
+  }
+  class Portafolio {
+    nivel : Conservador | Moderado | Agresivo
+    origen : NSGA-II
+    --
+    excluirActivo()
+    llevarATrading()
+  }
+  class Backtest {
+    curva : USD[]
+    retornoTotal, cagr, sharpe, maxDrawdown : número
+    --
+    rebalancear()
+  }
+  class Referencia {
+    nombre : SPY | QQQ | EPU | 1/N
+  }
+}
+
+package "Operación" {
+  class CarteraSimulada {
+    efectivo : USD
+    --
+    ejecutar(orden)
+    reiniciar()
+  }
+  class Posicion {
+    cantidad : entero
+    costoMedio : USD
+  }
+  class OrdenSimulada {
+    fecha : instante
+    lado : compra | venta
+    cantidad : entero
+    precio : USD
+    --
+    confirmar()
+  }
+}
+
+package "Cuenta" {
+  class Perfil {
+    alias : texto
+  }
+  class Preferencias {
+    idioma : es-PE | en-US | … (13)
+    tema : claro | oscuro
+    zonaHoraria : IANA
+    accesibilidad : opciones
+    atajosDeUnaTecla : booleano
+  }
+  class AlmacenLocal {
+    lugar : este navegador (localStorage)
+    claves : eia_*
+    --
+    exportar()
+    importar()
+    borrar()
+  }
+  class Vista {
+    pagina : módulo
+    recurso : activo | nivel | lista
+    filtros : parámetros de la URL
+    --
+    copiarEnlace()
+  }
+}
+
+ModoDeDatos "1" -- "1..*" Corte : publica >
+Activo "1" *-- "0..*" Vela
+Activo "1" -- "1" SerieDePrecios
+ModeloClasificador "1" --> "0..*" PrediccionSubeBaja : produce >
+Activo "1" -- "0..*" PrediccionSubeBaja
+Consenso "1" o-- "1..*" PrediccionSubeBaja : resume >
+ModeloRegresor "1..*" --> "1" PronosticoRegresion : ensamble >
+Activo "1" -- "0..1" PronosticoRegresion
+Recomendacion "1" *-- "2..3" Senal
+Recomendacion "0..*" --> "1" Activo : sobre >
+Senal ..> Consenso : clasificadores
+Senal ..> PronosticoRegresion : regresión
+Senal ..> Activo : tendencia del mes
+Recomendacion ..> PerfilDeRiesgo : solo advierte
+Watchlist "1" o-- "0..*" Activo
+Recomendacion ..> Watchlist : aceptar agrega
+Alerta "0..*" --> "1" Activo : vigila >
+Alerta "1" --> "0..*" Notificacion : dispara >
+Portafolio -up-|> Cartera
+Backtest "1" --> "1" Portafolio
+Backtest "1" --> "1..*" Referencia : compara con >
+CarteraSimulada "1" *-- "0..*" Posicion
+Posicion "0..*" --> "1" Activo
+CarteraSimulada "1" --> "0..*" OrdenSimulada : historial >
+OrdenSimulada "0..*" --> "1" Activo
+Portafolio ..> CarteraSimulada : llevar a Trading
+Perfil "1" -- "0..1" PerfilDeRiesgo
+Perfil "1" -- "1" Preferencias
+AlmacenLocal ..> Watchlist : guarda
+AlmacenLocal ..> Alerta : guarda
+AlmacenLocal ..> CarteraSimulada : guarda
+AlmacenLocal ..> Recomendacion : guarda decisiones
+Vista ..> Activo : ?t=
+Vista ..> Portafolio : ?nivel=
+@enduml

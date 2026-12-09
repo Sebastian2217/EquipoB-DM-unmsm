@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="series_tiempo.titulo_pagina">Series de tiempo · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+<link rel="alternate" hreflang="es-PE" href="series_tiempo.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="series_tiempo.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="series_tiempo.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="series_tiempo.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="series_tiempo.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="series_tiempo.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="series_tiempo.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="series_tiempo.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="series_tiempo.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="series_tiempo.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="series_tiempo.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="series_tiempo.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="series_tiempo.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="series_tiempo.html"></head>
+<body data-page="series_tiempo">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="series_tiempo.titulo">Series de tiempo</h1>
+<p class="sub" data-i18n="series_tiempo.sub">Cierre, media móvil y banda de dos desviaciones. La referencia siempre visible es la persistencia.</p>
+<p class="aviso" role="note"></p>
+<section class="card" id="estado" hidden></section>
+
+<section class="card" aria-labelledby="h-selector">
+  <h2 id="h-selector" data-i18n="series_tiempo.selector_titulo">Elige un activo</h2>
+  <div class="row">
+    <div><label for="activo" data-i18n="comun.activo">Activo</label><select id="activo"></select></div>
+  </div>
+  <p id="resumen-serie" class="mut" role="status"></p>
+  <p id="ref-persistencia" class="mut"></p>
+</section>
+
+<div id="grafico"></div>
+
+<section class="card" aria-labelledby="h-metricas">
+  <h2 id="h-metricas" data-i18n="series_tiempo.metricas_titulo">Métricas de prueba</h2>
+  <p class="mut" data-i18n="series_tiempo.metricas_ayuda">Error del modelo frente a la persistencia. Una mejora negativa significa que el modelo pierde: se publica tal cual.</p>
+  <p id="resumen-global" class="mut"></p>
+  <div id="tabla"></div>
+</section>
+
+<section class="card" aria-labelledby="h-lectura">
+  <h2 id="h-lectura" data-i18n="series_tiempo.lectura_titulo">Cómo leerlo</h2>
+  <ul id="lectura"></ul>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="js/series_tiempo.js"></script>
+</main></body></html>
