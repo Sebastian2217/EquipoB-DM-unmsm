@@ -61,7 +61,7 @@ Mostrar la portada del sistema ya cargada.
 > con `fetch` y dibuja los gráficos con ECharts. No hay servidor de aplicaciones ni
 > base de datos: por eso puede vivir en GitHub Pages.»
 
-Mostrar `docs/uml/01_componentes.png` y señalar el flujo Python → JSON → sitio.
+Mostrar `docs/uml/T15_01_componentes.png` y señalar el flujo Python → JSON → sitio.
 
 ### 3. José Luis (1:15 – 2:00)
 
