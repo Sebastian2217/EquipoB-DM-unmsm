@@ -147,10 +147,6 @@ el número de documentos únicos, no la calidad editorial. La página muestra la
 por activo, los ejemplos de casi duplicados con su coseno y las referencias
 ingenuas (corpus sin deduplicar, clase mayoritaria y regla de tres señales).
 
-![Página de noticias](figuras/noticias.png)
-
-**Figura 4.** Portada de `noticias.html`: cobertura, repetición y tabla por activo.
-
 ## 4. M2 · Señal de texto y motores de sentimiento
 
 Fuente: `data_real/t15/12_senal_texto.json`.
@@ -200,7 +196,7 @@ decide la señal de clasificadores. Se probaron 2 000 permutaciones con semilla 
 
 ![Regla de cuatro señales](figuras/regla_senales.png)
 
-**Figura 5.** Los cuatro votos, el empate 2-2 y la decisión final humana.
+**Figura 4.** Los cuatro votos, el empate 2-2 y la decisión final humana.
 
 **Lectura honesta:** la cuarta señal no aportó evidencia en este corte. El texto es
 informativo, no un desempate útil, y no debe presentarse como una mejora. El texto
@@ -232,11 +228,6 @@ umbral:
 
 Por eso la página muestra los tres cortes y no solo el 0,5. El recálculo del
 navegador coincide con el archivo para las cinco carteras dentro de `1e-6`.
-
-![Página de clustering de carteras](figuras/carteras.png)
-
-**Figura 6.** `clustering_carteras.html`: comparación del recálculo con el archivo,
-métricas de las carteras y composición de grupos.
 
 ## 7. T9 · Clustering de activos
 
@@ -281,7 +272,7 @@ comunidades; el resto de la intermediación se reparte entre XLF (0,240), XLRE
 
 ![Página del grafo de correlación](figuras/grafo.png)
 
-**Figura 7.** `grafo_correlacion.html`: dibujo, métricas y tabla de centralidad para
+**Figura 5.** `grafo_correlacion.html`: dibujo, métricas y tabla de centralidad para
 el umbral 0,5.
 
 ## 10. T14 · Interpretabilidad
@@ -308,7 +299,7 @@ importancias.
 
 ![Página de interpretabilidad](figuras/interpretabilidad.png)
 
-**Figura 8.** `interpretabilidad.html`: métricas, coeficientes estandarizados e
+**Figura 6.** `interpretabilidad.html`: métricas, coeficientes estandarizados e
 importancia por permutación.
 
 ## 11. Validación, límites y resultados negativos
@@ -387,7 +378,7 @@ Los cuatro diagramas están en `docs/uml/` y en `uml/` de la entrega, en `.puml`
 | Componentes | `T15_01_componentes.puml` | Figura 2 |
 | Clases | `T15_02_clases.puml` | Figura 3 |
 | Pipeline | `T15_03_pipeline.puml` | Figura 1 |
-| Regla de cuatro señales | `T15_04_regla_senales.puml` | Figura 5 |
+| Regla de cuatro señales | `T15_04_regla_senales.puml` | Figura 4 |
 
 ### C. Uso de IA (HPE)
 
@@ -423,3 +414,86 @@ python -m unittest discover -s tests/datos -p "test_*.py" -v
 La entrega no incluye modelos entrenados ni pesos: el sitio solo lee los contratos
 publicados. Volver a entrenar M2 o T14 requiere las dependencias de
 `py/requirements.txt` y los datos de `data_real/`.
+
+### F. Respuestas a las preguntas T3
+
+- **M1-1 · Fuente con pocos documentos.** MarketWatch, BBC Business y CNBC
+  aportaron 4, 4 y 1 documentos; se mantuvieron en el corpus con su recuento y no
+  se usaron para conclusiones por activo. La fuente nueva, Nasdaq Markets RSS,
+  respondió HTTP 200 (15 ítems, `robots.txt` disponible) y aportó 3 documentos
+  únicos. No se descartó ninguna fuente por baja cobertura: se documentó.
+- **M1-2 · Casi duplicados que no quitó el título exacto.** La regla de coseno
+  (umbral 0,90) descartó 160 documentos; 9 de ellos no tenían el título repetido.
+  Dos ejemplos: «Nvidia CEO faces ridicule and rebuke from both parties over affair
+  scandal - Reuters» (Google News) frente a la misma nota sin el sufijo (Hacker
+  News), coseno 0,929; y «News Corporation Stock: Is Wall Street Bullish or
+  Bearish?» frente a «Is Wall Street Bullish or Bearish on News Corporation
+  Stock?» (Yahoo), coseno 0,961.
+- **M1-3 · Activo con menos cobertura.** XLRE, con 59 documentos únicos (mediana
+  73; rango 59–117). No lleva marca de baja confianza porque 59 > 20, pero su
+  señal de texto tiene menos evidencia y más error de muestreo; por eso la
+  probabilidad se encoge con K = 10 y la página muestra el número de documentos.
+- **M1-4 · Últimos 7 días de una sola fuente.** De los 928 documentos conservados
+  de la última semana, 383 (41,3 %) son de StockTwits; Google News aporta 20,7 %
+  y Yahoo 19,0 %. Cada nota reciente queda en una sola fuente y no hay una
+  segunda que confirme el mismo titular: el riesgo es heredar el sesgo de un foro
+  y que un pico de un solo medio mueva la mediana.
+- **M2-1 · Motor recomendado.** Para cobertura, el LLM: cubre 72,6 % y su
+  exactitud 0,745 supera la tasa base 0,708 (balanceada 0,697). Para precisión, el
+  DistilRoBERTa financiero: 0,795 balanceada, 0,778 de exactitud y 29,27 ms por
+  documento (16,13 s para 551). Si hay que elegir uno solo, el LLM, porque el
+  DistilRoBERTa deja sin etiqueta a 6 de cada 10 mensajes; el segundo se usa como
+  segunda opinión. El LLM corre por lotes fuera del sitio.
+- **M2-2 · Mensajes contradictorios.** En 107 de 551 (19,4 %) hay al menos un
+  motor positivo y otro negativo. El sistema no fuerza consenso: conserva la
+  etiqueta de cada motor, muestra el desacuerdo y la señal de texto usa la
+  probabilidad del modelo, no un voto de mayoría; así el desacuerdo no se
+  convierte por sí solo en una recomendación.
+- **M2-3 · AUC al quitar el nombre del activo.** No baja: sube de 0,534 a 0,597
+  (+0,063; IC 95 % del modelo base 0,450–0,620). Significa que el ticker y el
+  nombre añadían ruido y que el modelo no aprendía una regla útil del activo; la
+  señal es débil en ambos casos.
+- **M2-4 · Evidencia para afirmar que predice el precio.** Una validación
+  prospectiva de al menos 20 días hábiles (hoy hay 1 instantánea), un IC del AUC
+  que excluya 0,5 y retornos realizados fuera de muestra. Reunir 20 días hábiles
+  tarda unas 4 semanas; para una conclusión estable hacen falta varios meses.
+- **M3-1 · Activos que cambian al añadir texto.** 0 de 26. El texto quedó por
+  encima de la mediana en 13 de 26, pero donde no votó el empate 2-2 lo
+  resolvieron los clasificadores, que ya decían SUBE; la dirección final no se
+  movió.
+- **M3-2 · Prueba de permutación.** p = 1,000 con 2 000 barajadas y semilla 2026:
+  el cambio real (0) es igual a la media del azar (0) y al p95 (0); no se
+  distingue de barajar la señal de texto.
+- **M3-3 · Modelos desplegados y obstáculo.** En el navegador se recalculan
+  Markowitz, NSGA-II, NSGA-III, el backtesting y el clustering de carteras con sus
+  métricas; clasificación, regresión, series, grafo e interpretabilidad leen
+  resultados ya calculados. No se entrenan en el navegador los clasificadores, la
+  regresión, el texto ni los transformers: se entrenan en Python. El mayor
+  obstáculo fue que el navegador no puede llamar a Yahoo Finance (CORS) ni cargar
+  y entrenar esos modelos; lo pesado se precalcula en el pipeline y el sitio solo
+  hace aritmética determinista con los contratos.
+- **M3-4 · Referencias ingenuas.** T14 no supera a «siempre sube» (AUC 0,4965
+  frente a 0,5000; exactitud 0,5777 frente a 0,5780), pero sí a «momento 20
+  positivo» (AUC 0,4804; exactitud 0,4968; balanceada 0,4845). Los clasificadores
+  quedan en la tasa base: la regresión logística acierta 0,5607, igual que la
+  base, con AUC 0,5409; el resto va de 0,474 a 0,536 de AUC. El modelo de texto
+  (AUC 0,534; IC incluye 0,5) tampoco supera la base.
+- **M4-1 · Cartera menos diversificada.** Agresivo: ENC 2,688 y peso de los 2
+  mayores grupos 0,817. La métrica que mejor lo muestra es el peso de los 2
+  mayores, porque el ENC puede engañar cuando hay muchos grupos pequeños; el
+  Agresivo tiene 9 grupos como Markowitz, pero concentra 81,7 % en dos.
+- **M4-2 · Corte de 0,5 a 0,7.** El Agresivo pasa de 9 a 5 grupos, el peso de los
+  2 mayores de 0,817 a 0,971 y el ENC de 2,688 a 1,137. La conclusión de «poco
+  diversificado» se refuerza, pero la magnitud deja de ser comparable con el caso
+  0,5; por eso la página muestra los tres cortes.
+- **M4-3 · Dos carteras casi iguales.** Moderado y Markowitz: ENC 5,559 frente a
+  5,208; peso 2 mayores 0,493 frente a 0,518; DR 1,954 frente a 2,027; volatilidad
+  15,53 % frente a 15,24 %. Para el usuario implican casi el mismo riesgo y
+  diversificación; la elección no debe venderse como una diferencia fuerte y
+  conviene decidir por costo, liquidez o preferencia sectorial.
+- **M4-4 · Límites del reporte.** La silueta de T9 es 0,279 porque los activos de
+  un mismo sector se correlacionan y los grupos se solapan; es un mapa
+  descriptivo, no una verdad estructural. No certifica una cartera porque no
+  evalúa retorno fuera de muestra ni costos: mide concentración (ENC),
+  diversificación (DR) y volatilidad histórica; decidir exige backtesting
+  prospectivo.
