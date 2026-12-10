@@ -63,11 +63,11 @@ orden antes de grabar.
 | 8 | T11 grafo | <https://sebastian2217.github.io/EquipoB-DM-unmsm/grafo_correlacion.html> | — |
 | 9 | T10 series | <https://sebastian2217.github.io/EquipoB-DM-unmsm/series_tiempo.html> | — |
 | 10 | T14 interpretabilidad | <https://sebastian2217.github.io/EquipoB-DM-unmsm/interpretabilidad.html> | — |
-| 11 | Informe, sección 11.2 | <https://github.com/Sebastian2217/EquipoB-DM-unmsm/blob/main/docs/informe/TG15_GrupoB_Informe.pdf#page=12> | `docs/informe/TG15_GrupoB_Informe.pdf`, p. 12 |
+| 11 | Informe, sección 11.2 | <https://github.com/Sebastian2217/EquipoB-DM-unmsm/blob/main/docs/informe/TG15_GrupoB_Informe.pdf#page=11> | `docs/informe/TG15_GrupoB_Informe.pdf`, p. 11 |
 
 En la parte 6 se empieza en `noticias.html` (recomendación) y se salta a
-`clustering_carteras.html` (carteras). En la parte 11, el PDF abre en la página 12;
-si el visor ignora el `#page=12`, bajar hasta «11.2 Límites».
+`clustering_carteras.html` (carteras). En la parte 11, el PDF abre en la página 11;
+si el visor ignora el `#page=11`, bajar hasta «11.2 Límites».
 
 ---
 
