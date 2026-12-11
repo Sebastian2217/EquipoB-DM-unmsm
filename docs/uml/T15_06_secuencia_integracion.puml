@@ -1,0 +1,27 @@
+﻿@startuml T15_06_secuencia_integracion
+title TG15 · Secuencia de la Misión 3 — publicar sin romper el sitio
+
+actor "Analista" as A
+participant "GitHub Actions\n(pipeline Python)" as GH
+participant "Validador de\ncontratos" as V
+database "data_real/t15" as D
+participant "Sitio publicado\n(Pages)" as S
+
+A -> GH : push a main
+GH -> GH : M1 → M2 → T9…T14 → M4 → M3
+GH -> D : registrar instantánea diaria\n(fecha, corte y señal)
+GH -> V : validar los ocho contratos
+
+alt el validador falla: no se publica
+  V --> GH : error con archivo y campo
+  GH -> GH : conservar la versión anterior
+  GH --> A : aviso de fallo (rojo)
+else validador OK
+  V --> GH : contratos válidos
+  GH -> D : publicar los JSON de la corrida
+  GH --> S : nuevo commit en main
+  S -> D : leer t15/ al abrir la página
+  S --> A : cifras y lectura actualizadas
+end
+
+@enduml

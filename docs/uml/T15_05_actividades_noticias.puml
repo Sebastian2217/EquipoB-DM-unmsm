@@ -1,0 +1,43 @@
+﻿@startuml T15_05_actividades_noticias
+title BATD · M1 — Recolección de noticias y calidad por activo
+
+start
+
+:Leer los 26 activos del grupo;
+:Definir User-Agent y respetar robots.txt;
+
+fork
+  :Google News RSS;
+fork again
+  :Yahoo Finance RSS;
+fork again
+  :StockTwits;
+fork again
+  :GDELT;
+fork again
+  :SEC EDGAR;
+fork again
+  :Fuente RSS nueva\n(licencia documentada);
+end fork
+
+if (¿La fuente responde?) then (sí)
+  :Registrar documentos y fuente;
+else (no)
+  :Registrar la falla\n(HTTP 429, timeout o sin datos);
+  :Continuar con las demás fuentes;
+endif
+
+:Deduplicar casi duplicados\n(coseno > 0,9 sobre TF-IDF sin min_df);
+:Comparar con la regla de título exacto;
+:Calcular documentos, fuentes,\n% de repetición y % de últimos 7 días;
+
+if (¿Menos de 20 documentos?) then (sí)
+  :Marcar «baja confianza»\n(palabra y símbolo, no solo color);
+else (no)
+  :Marcar cobertura suficiente;
+endif
+
+:Publicar 11_noticias_calidad.json;
+stop
+
+@enduml

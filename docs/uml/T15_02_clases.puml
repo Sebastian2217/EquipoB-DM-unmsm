@@ -1,5 +1,5 @@
-@startuml T15_clases
-title TG15 · Clases y relaciones de lectura
+﻿@startuml T15_02_clases
+title TG15 · Clases y relaciones de lectura (M4)
 
 skinparam classAttributeIconSize 0
 
@@ -39,6 +39,26 @@ class Cartera {
   +DR
 }
 
+class QuintaCartera {
+  +pesos_iguales(26 activos)
+  +ENC
+  +peso_mayor_grupo
+  +peso_2_mayores
+}
+
+class ReporteDeClustering {
+  +fecha
+  +corte
+  +carteras
+  +sensibilidad(0,3; 0,5; 0,7)
+  +lectura
+}
+
+class ExportadorDeReporte {
+  +descargar(): JSON
+  +nombre_archivo
+}
+
 class Senal {
   +ticker
   +prob_texto
@@ -65,6 +85,10 @@ class Serie {
 Modulo ..> EIA : usa
 Modulo --> Contrato : lee
 Contrato *-- Cartera
+Cartera <|-- QuintaCartera
+Contrato *-- ReporteDeClustering
+ReporteDeClustering *-- Cartera
+ExportadorDeReporte ..> ReporteDeClustering : exporta
 Contrato *-- Senal
 Contrato *-- Grafo
 Contrato *-- Serie

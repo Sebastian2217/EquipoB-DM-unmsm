@@ -1,16 +1,17 @@
-@startuml T15_componentes
-title TG15 · Componentes del sistema web
+﻿@startuml T15_01_componentes
+title TG15 · Componentes del sistema web (M2)
 
 skinparam componentStyle rectangle
 skinparam packageStyle rectangle
-left to right direction
+skinparam nodesep 28
+skinparam ranksep 34
 
 package "Navegador" {
   [Páginas base\nindex, clasificación, regresión…] as PBase
   [6 páginas T15\nnoticias, clustering, series…] as PT15
   [common.js\nEIA: datos, i18n, UI] as Comun
   [Módulos T15\njs/noticias.js …] as ModT15
-  [Locales\n12 idiomas completos + qu-PE] as Loc
+  [Locales\n12 idiomas + qu-PE] as Loc
   [ECharts 5.5.1\nCDN fija] as ECharts
   [Service worker\nsw.js · 1.5.0-t15] as SW
 }
@@ -20,11 +21,21 @@ package "GitHub Pages" {
 }
 
 package "GitHub Actions" {
+  [Cuatro motores base\nVADER · Loughran-McDonald\nFinBERT · LLM libre] as Motores
+  [Quinto motor\ndistilroberta financiero\n(mrm8488)] as Quinto
   [Pipeline Python\nM1 → M2 → T9…T14 → M4 → M3] as Pipe
+  [Registro de validación\nprospectiva] as Registro
+  database "Historial diario\ndata_real/t15/historial" as Historial
 }
 
 database "data/\nDataLab (intacto)" as Data
 database "data_real/\nYahoo + t15/" as DataReal
+
+Quinto --> Pipe : cobertura, exactitud y tiempo
+Motores --> Pipe
+Pipe --> Registro : instantánea diaria
+Registro -right-> Historial : días de historial
+Historial -left-> Registro
 
 PBase --> Comun
 PT15 --> Comun
@@ -32,7 +43,6 @@ PT15 --> ModT15
 ModT15 --> Comun
 Comun --> Loc
 Comun --> ECharts
-
 PT15 --> DataReal : lee t15/
 PBase --> Data
 PBase --> DataReal

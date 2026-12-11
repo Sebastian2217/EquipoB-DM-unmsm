@@ -101,12 +101,14 @@ piden por red con respaldo de caché.
 ![Componentes del sistema](figuras/componentes.png)
 
 **Figura 2.** Navegador, páginas y módulos del T15, `common.js`, locales, ECharts,
-service worker, GitHub Pages, pipeline Python y las carpetas de datos.
+service worker, GitHub Pages, pipeline Python, el quinto motor de sentimiento y el
+registro de validación prospectiva conectado al historial diario.
 
 ![Clases y relaciones de lectura](figuras/clases.png)
 
-**Figura 3.** `EIA`, módulo de página, contrato JSON y las vistas Cartera, Señal,
-Grafo y Serie. Son relaciones de lectura, no una jerarquía inventada.
+**Figura 3.** `EIA`, módulo de página, contrato JSON y las vistas Cartera,
+QuintaCartera, ReporteDeClustering, ExportadorDeReporte, Señal, Grafo y Serie. Son
+relaciones de lectura, no una jerarquía inventada.
 
 ### 2.4 Reproducibilidad
 
@@ -370,15 +372,16 @@ campos `_pct`, que ya están multiplicados por 100.
 
 ### B. UML
 
-Los cuatro diagramas están en `docs/uml/` y en `uml/` de la entrega, en `.puml`
-(fuente) y `.png`:
+Los cuatro diagramas modificados (M1–M4) están en `docs/uml/` y en `uml/` de la
+entrega, en `.puml` (fuente) y `.png`; el pipeline y la regla de cuatro señales
+quedan como figuras de apoyo (Figuras 1 y 4):
 
-| Diagrama | Fuente | Figura del informe |
+| Diagrama | Fuente | Figura / entrega |
 |---|---|---|
-| Componentes | `T15_01_componentes.puml` | Figura 2 |
-| Clases | `T15_02_clases.puml` | Figura 3 |
-| Pipeline | `T15_03_pipeline.puml` | Figura 1 |
-| Regla de cuatro señales | `T15_04_regla_senales.puml` | Figura 4 |
+| M1 · Actividades de noticias (BATD) | `T15_05_actividades_noticias.puml` | `uml/` |
+| M2 · Componentes con quinto motor | `T15_01_componentes.puml` | Figura 2 |
+| M3 · Secuencia de integración | `T15_06_secuencia_integracion.puml` | `uml/` |
+| M4 · Clases con quinta cartera | `T15_02_clases.puml` | Figura 3 |
 
 ### C. Uso de IA (HPE)
 
@@ -421,7 +424,7 @@ publicados. Volver a entrenar M2 o T14 requiere las dependencias de
   aportaron 4, 4 y 1 documentos; se mantuvieron en el corpus con su recuento y no
   se usaron para conclusiones por activo. La fuente nueva, Nasdaq Markets RSS,
   respondió HTTP 200 (15 ítems, `robots.txt` disponible) y aportó 3 documentos
-  únicos. No se descartó ninguna fuente por baja cobertura: se documentó.
+  únicos. No se descartó ninguna fuente: se documentó.
 - **M1-2 · Casi duplicados que no quitó el título exacto.** La regla de coseno
   (umbral 0,90) descartó 160 documentos; 9 de ellos no tenían el título repetido.
   Dos ejemplos: «Nvidia CEO faces ridicule and rebuke from both parties over affair
@@ -438,12 +441,12 @@ publicados. Volver a entrenar M2 o T14 requiere las dependencias de
   y Yahoo 19,0 %. Cada nota reciente queda en una sola fuente y no hay una
   segunda que confirme el mismo titular: el riesgo es heredar el sesgo de un foro
   y que un pico de un solo medio mueva la mediana.
-- **M2-1 · Motor recomendado.** Para cobertura, el LLM: cubre 72,6 % y su
+- **M2-1 · Motor recomendado.** El LLM cubre 72,6 % y su
   exactitud 0,745 supera la tasa base 0,708 (balanceada 0,697). Para precisión, el
   DistilRoBERTa financiero: 0,795 balanceada, 0,778 de exactitud y 29,27 ms por
   documento (16,13 s para 551). Si hay que elegir uno solo, el LLM, porque el
   DistilRoBERTa deja sin etiqueta a 6 de cada 10 mensajes; el segundo se usa como
-  segunda opinión. El LLM corre por lotes fuera del sitio.
+  segunda opinión y corre por lotes fuera del sitio.
 - **M2-2 · Mensajes contradictorios.** En 107 de 551 (19,4 %) hay al menos un
   motor positivo y otro negativo. El sistema no fuerza consenso: conserva la
   etiqueta de cada motor, muestra el desacuerdo y la señal de texto usa la
@@ -468,32 +471,30 @@ publicados. Volver a entrenar M2 o T14 requiere las dependencias de
   Markowitz, NSGA-II, NSGA-III, el backtesting y el clustering de carteras con sus
   métricas; clasificación, regresión, series, grafo e interpretabilidad leen
   resultados ya calculados. No se entrenan en el navegador los clasificadores, la
-  regresión, el texto ni los transformers: se entrenan en Python. El mayor
-  obstáculo fue que el navegador no puede llamar a Yahoo Finance (CORS) ni cargar
-  y entrenar esos modelos; lo pesado se precalcula en el pipeline y el sitio solo
-  hace aritmética determinista con los contratos.
+  regresión, el texto ni los transformers: se entrenan en Python. El obstáculo
+  fue que el navegador no puede llamar a Yahoo Finance (CORS) ni entrenar esos
+  modelos; lo pesado se precalcula y el sitio solo hace aritmética con los contratos.
 - **M3-4 · Referencias ingenuas.** T14 no supera a «siempre sube» (AUC 0,4965
   frente a 0,5000; exactitud 0,5777 frente a 0,5780), pero sí a «momento 20
   positivo» (AUC 0,4804; exactitud 0,4968; balanceada 0,4845). Los clasificadores
-  quedan en la tasa base: la regresión logística acierta 0,5607, igual que la
-  base, con AUC 0,5409; el resto va de 0,474 a 0,536 de AUC. El modelo de texto
-  (AUC 0,534; IC incluye 0,5) tampoco supera la base.
+  quedan en la tasa base (regresión logística: 0,5607; AUC 0,5409; el resto,
+  AUC 0,474–0,536). El modelo de texto (AUC 0,534; IC incluye 0,5) tampoco
+  supera la base.
 - **M4-1 · Cartera menos diversificada.** Agresivo: ENC 2,688 y peso de los 2
-  mayores grupos 0,817. La métrica que mejor lo muestra es el peso de los 2
-  mayores, porque el ENC puede engañar cuando hay muchos grupos pequeños; el
-  Agresivo tiene 9 grupos como Markowitz, pero concentra 81,7 % en dos.
+  mayores grupos 0,817. Lo muestra mejor el peso de los 2 mayores: el ENC engaña
+  con muchos grupos pequeños; el Agresivo tiene 9 grupos como Markowitz pero
+  concentra 81,7 % en dos.
 - **M4-2 · Corte de 0,5 a 0,7.** El Agresivo pasa de 9 a 5 grupos, el peso de los
-  2 mayores de 0,817 a 0,971 y el ENC de 2,688 a 1,137. La conclusión de «poco
-  diversificado» se refuerza, pero la magnitud deja de ser comparable con el caso
-  0,5; por eso la página muestra los tres cortes.
+  2 mayores de 0,817 a 0,971 y el ENC de 2,688 a 1,137. La conclusión se refuerza,
+  pero la magnitud no es comparable con el corte 0,5; por eso la página muestra
+  los tres cortes.
 - **M4-3 · Dos carteras casi iguales.** Moderado y Markowitz: ENC 5,559 frente a
   5,208; peso 2 mayores 0,493 frente a 0,518; DR 1,954 frente a 2,027; volatilidad
   15,53 % frente a 15,24 %. Para el usuario implican casi el mismo riesgo y
   diversificación; la elección no debe venderse como una diferencia fuerte y
   conviene decidir por costo, liquidez o preferencia sectorial.
 - **M4-4 · Límites del reporte.** La silueta de T9 es 0,279 porque los activos de
-  un mismo sector se correlacionan y los grupos se solapan; es un mapa
-  descriptivo, no una verdad estructural. No certifica una cartera porque no
-  evalúa retorno fuera de muestra ni costos: mide concentración (ENC),
-  diversificación (DR) y volatilidad histórica; decidir exige backtesting
-  prospectivo.
+  un mismo sector se correlacionan y los grupos se solapan; es descriptivo, no
+  estructural. No certifica una cartera porque no evalúa retorno fuera de muestra
+  ni costos: mide concentración (ENC), diversificación (DR) y volatilidad
+  histórica; decidir exige backtesting prospectivo.

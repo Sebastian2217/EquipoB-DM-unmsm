@@ -16,13 +16,17 @@ material de referencia del docente.
 
 | Diagrama | Fuente | Imagen | Qué muestra |
 |---|---|---|---|
-| Componentes | [`T15_01_componentes.puml`](T15_01_componentes.puml) | [PNG](T15_01_componentes.png) | Navegador, páginas y módulos del T15, `common.js`, locales, ECharts, service worker, GitHub Pages, pipeline Python y las carpetas `data/` y `data_real/` |
-| Clases | [`T15_02_clases.puml`](T15_02_clases.puml) | [PNG](T15_02_clases.png) | `EIA`, módulo de página, contrato JSON y las vistas Cartera, Señal, Grafo y Serie; relaciones de lectura |
-| Pipeline | [`T15_03_pipeline.puml`](T15_03_pipeline.puml) | [PNG](T15_03_pipeline.png) | M1 → M2 → T9/T10/T11/T14 en paralelo → M4 → M3 y la verificación de contratos |
-| Regla de cuatro señales | [`T15_04_regla_senales.puml`](T15_04_regla_senales.puml) | [PNG](T15_04_regla_senales.png) | Los cuatro votos, el empate 2-2, la permutación y la decisión final humana |
+| M1 · Actividades de noticias (BATD) | [`T15_05_actividades_noticias.puml`](T15_05_actividades_noticias.puml) | [PNG](T15_05_actividades_noticias.png) | Fuente que falla con registro y continuación; decisión «baja confianza»; deduplicación por coseno |
+| M2 · Componentes con quinto motor | [`T15_01_componentes.puml`](T15_01_componentes.puml) | [PNG](T15_01_componentes.png) | Navegador, páginas y módulos, `common.js`, locales, ECharts, service worker, GitHub Pages, pipeline Python, quinto motor y registro de validación prospectiva conectado al historial diario |
+| M3 · Secuencia de integración | [`T15_06_secuencia_integracion.puml`](T15_06_secuencia_integracion.puml) | [PNG](T15_06_secuencia_integracion.png) | «Registrar instantánea diaria» y el fragmento alt «el validador falla: no se publica» |
+| M4 · Clases con quinta cartera | [`T15_02_clases.puml`](T15_02_clases.puml) | [PNG](T15_02_clases.png) | `EIA`, módulo de página, contrato JSON, Cartera, QuintaCartera, ReporteDeClustering, ExportadorDeReporte, Señal, Grafo y Serie |
+| Pipeline (apoyo) | [`T15_03_pipeline.puml`](T15_03_pipeline.puml) | [PNG](T15_03_pipeline.png) | M1 → M2 → T9/T10/T11/T14 en paralelo → M4 → M3 y la verificación de contratos |
+| Regla de cuatro señales (apoyo) | [`T15_04_regla_senales.puml`](T15_04_regla_senales.puml) | [PNG](T15_04_regla_senales.png) | Los cuatro votos, el empate 2-2, la permutación y la decisión final humana |
 
-También están en `Proyecto/uml/` (carpeta de entrega). Se renderizaron con el
-servicio Kroki/PlantUML; si se regeneran en local, el comando es el mismo que abajo.
+Los cuatro diagramas modificados (M1–M4) son los que van en `Proyecto/uml/`
+(carpeta de entrega); el pipeline y la regla de cuatro señales quedan como apoyo
+en el informe. Se renderizaron con PlantUML 1.2026.10; si se regeneran en local,
+el comando es el mismo que abajo.
 
 ## Cómo se renderizan
 
