@@ -1,0 +1,647 @@
+{
+ "fecha": "2026-12-08",
+ "modo": "real",
+ "descripcion": "Clustering de carteras por distancia de correlación y métricas de diversificación.",
+ "contrato": {
+  "entrada": "04_matriz_correlacion_covarianza.json, 08_portafolios_3_niveles_riesgo.json y 07_optimizador_markowitz_nsga.json",
+  "distancia": "1 - correlación",
+  "enlace": "average",
+  "corte": 0.5,
+  "cortes_probados": [
+   0.3,
+   0.5,
+   0.7
+  ],
+  "tolerancia": 1e-06,
+  "quinta_cartera": "pesos iguales sobre los 26 activos"
+ },
+ "carteras": {
+  "Conservador": {
+   "activos": 15,
+   "grupos": 7,
+   "ENC": 5.833465562236304,
+   "peso_mayor_grupo": 0.2155039292637845,
+   "peso_2_mayores": 0.41927790863558073,
+   "DR": 2.3428331655055232,
+   "corr_media_pond": 0.13056424591941762,
+   "cofenetica": 0.8314659486167119,
+   "silueta": 0.23099049603180782,
+   "volatilidad_anual_pct": 9.205777611132932,
+   "detalle_grupos": [
+    [
+     "NVDA",
+     "QQQ",
+     "SPY",
+     "XLB",
+     "XLI"
+    ],
+    [
+     "AMZN",
+     "GOOGL",
+     "XLC"
+    ],
+    [
+     "XLP",
+     "XLV"
+    ],
+    [
+     "XLRE",
+     "XLU"
+    ],
+    [
+     "AAPL"
+    ],
+    [
+     "MSFT"
+    ],
+    [
+     "XLE"
+    ]
+   ],
+   "pesos_usados": {
+    "AAPL": 0.057295,
+    "MSFT": 0.062121,
+    "GOOGL": 0.060334,
+    "AMZN": 0.008107,
+    "NVDA": 0.006462,
+    "XLE": 0.188667,
+    "XLV": 0.055106,
+    "XLP": 0.148668,
+    "XLI": 0.053406,
+    "XLU": 0.169351,
+    "XLB": 0.040785,
+    "XLRE": 0.046153,
+    "XLC": 0.025713,
+    "SPY": 0.070763,
+    "QQQ": 0.00707
+   },
+   "origen": "08_portafolios"
+  },
+  "Moderado": {
+   "activos": 13,
+   "grupos": 8,
+   "ENC": 5.558566683395727,
+   "peso_mayor_grupo": 0.24895109036050211,
+   "peso_2_mayores": 0.4933074632870134,
+   "DR": 1.953614845115262,
+   "corr_media_pond": 0.11974006143463434,
+   "cofenetica": 0.9006736281495504,
+   "silueta": 0.21693426572474317,
+   "volatilidad_anual_pct": 15.525926161487213,
+   "detalle_grupos": [
+    [
+     "NVDA",
+     "QQQ",
+     "SPY",
+     "XLI"
+    ],
+    [
+     "AMZN",
+     "GOOGL"
+    ],
+    [
+     "EPU",
+     "XLB"
+    ],
+    [
+     "AAPL"
+    ],
+    [
+     "META"
+    ],
+    [
+     "MSFT"
+    ],
+    [
+     "XLE"
+    ],
+    [
+     "XLU"
+    ]
+   ],
+   "pesos_usados": {
+    "AAPL": 0.073397,
+    "MSFT": 0.045155,
+    "GOOGL": 0.192744,
+    "AMZN": 0.051612,
+    "NVDA": 0.130373,
+    "META": 0.048565,
+    "XLE": 0.181801,
+    "XLI": 0.053687,
+    "XLU": 0.117182,
+    "XLB": 0.015408,
+    "SPY": 0.059297,
+    "QQQ": 0.005594,
+    "EPU": 0.025183
+   },
+   "origen": "08_portafolios"
+  },
+  "Agresivo": {
+   "activos": 26,
+   "grupos": 9,
+   "ENC": 2.688058606263444,
+   "peso_mayor_grupo": 0.5142007085969715,
+   "peso_2_mayores": 0.8168944761623662,
+   "DR": 1.4939154252129019,
+   "corr_media_pond": 0.341687177986883,
+   "cofenetica": 0.8703998100999543,
+   "silueta": 0.27933283165118244,
+   "volatilidad_anual_pct": 26.504766227519777,
+   "detalle_grupos": [
+    [
+     "B",
+     "BHP",
+     "BVN",
+     "EPU",
+     "FSM",
+     "SCCO",
+     "XLB",
+     "XLI"
+    ],
+    [
+     "AMZN",
+     "GOOGL",
+     "META",
+     "XLC",
+     "XLY"
+    ],
+    [
+     "NVDA",
+     "QQQ",
+     "SPY",
+     "TSLA",
+     "XLK"
+    ],
+    [
+     "XLP",
+     "XLV"
+    ],
+    [
+     "XLRE",
+     "XLU"
+    ],
+    [
+     "AAPL"
+    ],
+    [
+     "MSFT"
+    ],
+    [
+     "XLE"
+    ],
+    [
+     "XLF"
+    ]
+   ],
+   "pesos_usados": {
+    "AAPL": 0.020358,
+    "MSFT": 0.034396,
+    "GOOGL": 0.23991,
+    "AMZN": 0.15486,
+    "NVDA": 0.247471,
+    "META": 0.118958,
+    "TSLA": 0.012325,
+    "BVN": 0.016917,
+    "FSM": 0.02461,
+    "SCCO": 0.000185,
+    "BHP": 6.1e-05,
+    "B": 0.000185,
+    "XLK": 0.000747,
+    "XLF": 0.000185,
+    "XLE": 0.007831,
+    "XLV": 0.000185,
+    "XLY": 0.000412,
+    "XLP": 6.6e-05,
+    "XLI": 0.000688,
+    "XLU": 0.000185,
+    "XLB": 0.010794,
+    "XLRE": 0.00019,
+    "XLC": 6.1e-05,
+    "SPY": 0.041967,
+    "QQQ": 0.000185,
+    "EPU": 0.066272
+   },
+   "origen": "08_portafolios"
+  },
+  "Markowitz (máx. Sharpe)": {
+   "activos": 26,
+   "grupos": 9,
+   "ENC": 5.208020851346823,
+   "peso_mayor_grupo": 0.316796119527,
+   "peso_2_mayores": 0.518065749228,
+   "DR": 2.026782422458433,
+   "corr_media_pond": 0.08035286104830658,
+   "cofenetica": 0.8703998100999543,
+   "silueta": 0.27933283165118244,
+   "volatilidad_anual_pct": 15.243620231456855,
+   "detalle_grupos": [
+    [
+     "B",
+     "BHP",
+     "BVN",
+     "EPU",
+     "FSM",
+     "SCCO",
+     "XLB",
+     "XLI"
+    ],
+    [
+     "AMZN",
+     "GOOGL",
+     "META",
+     "XLC",
+     "XLY"
+    ],
+    [
+     "NVDA",
+     "QQQ",
+     "SPY",
+     "TSLA",
+     "XLK"
+    ],
+    [
+     "XLP",
+     "XLV"
+    ],
+    [
+     "XLRE",
+     "XLU"
+    ],
+    [
+     "AAPL"
+    ],
+    [
+     "MSFT"
+    ],
+    [
+     "XLE"
+    ],
+    [
+     "XLF"
+    ]
+   ],
+   "pesos_usados": {
+    "AAPL": 0.103939,
+    "MSFT": 0.062897,
+    "GOOGL": 0.229156,
+    "AMZN": 0.025518,
+    "NVDA": 0.096336,
+    "META": 0.062122,
+    "TSLA": 0.0,
+    "BVN": 0.0,
+    "FSM": 0.0,
+    "SCCO": 0.0,
+    "BHP": 0.0,
+    "B": 0.0,
+    "XLK": 0.0,
+    "XLF": 0.0,
+    "XLE": 0.20127,
+    "XLV": 0.0,
+    "XLY": 0.0,
+    "XLP": 0.0,
+    "XLI": 0.095593,
+    "XLU": 0.069544,
+    "XLB": 1e-06,
+    "XLRE": 0.0,
+    "XLC": 0.0,
+    "SPY": 0.0,
+    "QQQ": 0.0,
+    "EPU": 0.053623
+   },
+   "origen": "07_markowitz"
+  },
+  "Pesos iguales (26)": {
+   "activos": 26,
+   "grupos": 9,
+   "ENC": 5.365079365079365,
+   "peso_mayor_grupo": 0.3076923076923077,
+   "peso_2_mayores": 0.5,
+   "DR": 1.708827802281959,
+   "corr_media_pond": 0.29518254431876917,
+   "cofenetica": 0.8703998100999543,
+   "silueta": 0.27933283165118244,
+   "volatilidad_anual_pct": 18.28021032556015,
+   "detalle_grupos": [
+    [
+     "B",
+     "BHP",
+     "BVN",
+     "EPU",
+     "FSM",
+     "SCCO",
+     "XLB",
+     "XLI"
+    ],
+    [
+     "AMZN",
+     "GOOGL",
+     "META",
+     "XLC",
+     "XLY"
+    ],
+    [
+     "NVDA",
+     "QQQ",
+     "SPY",
+     "TSLA",
+     "XLK"
+    ],
+    [
+     "XLP",
+     "XLV"
+    ],
+    [
+     "XLRE",
+     "XLU"
+    ],
+    [
+     "AAPL"
+    ],
+    [
+     "MSFT"
+    ],
+    [
+     "XLE"
+    ],
+    [
+     "XLF"
+    ]
+   ],
+   "pesos_usados": {
+    "AAPL": 0.038462,
+    "MSFT": 0.038462,
+    "GOOGL": 0.038462,
+    "AMZN": 0.038462,
+    "NVDA": 0.038462,
+    "META": 0.038462,
+    "TSLA": 0.038462,
+    "BVN": 0.038462,
+    "FSM": 0.038462,
+    "SCCO": 0.038462,
+    "BHP": 0.038462,
+    "B": 0.038462,
+    "XLK": 0.038462,
+    "XLF": 0.038462,
+    "XLE": 0.038462,
+    "XLV": 0.038462,
+    "XLY": 0.038462,
+    "XLP": 0.038462,
+    "XLI": 0.038462,
+    "XLU": 0.038462,
+    "XLB": 0.038462,
+    "XLRE": 0.038462,
+    "XLC": 0.038462,
+    "SPY": 0.038462,
+    "QQQ": 0.038462,
+    "EPU": 0.038462
+   },
+   "origen": "pesos_iguales"
+  }
+ },
+ "sensibilidad_corte": [
+  {
+   "corte": 0.3,
+   "cartera": "Conservador",
+   "grupos": 13,
+   "ENC": 8.7204,
+   "peso_mayor_grupo": 0.1887,
+   "peso_2_mayores": 0.358,
+   "DR": 2.3428
+  },
+  {
+   "corte": 0.5,
+   "cartera": "Conservador",
+   "grupos": 7,
+   "ENC": 5.8335,
+   "peso_mayor_grupo": 0.2155,
+   "peso_2_mayores": 0.4193,
+   "DR": 2.3428
+  },
+  {
+   "corte": 0.7,
+   "cartera": "Conservador",
+   "grupos": 5,
+   "ENC": 3.4146,
+   "peso_mayor_grupo": 0.4193,
+   "peso_2_mayores": 0.6919,
+   "DR": 2.3428
+  },
+  {
+   "corte": 0.3,
+   "cartera": "Moderado",
+   "grupos": 11,
+   "ENC": 7.2325,
+   "peso_mayor_grupo": 0.1953,
+   "peso_2_mayores": 0.388,
+   "DR": 1.9536
+  },
+  {
+   "corte": 0.5,
+   "cartera": "Moderado",
+   "grupos": 8,
+   "ENC": 5.5586,
+   "peso_mayor_grupo": 0.249,
+   "peso_2_mayores": 0.4933,
+   "DR": 1.9536
+  },
+  {
+   "corte": 0.7,
+   "cartera": "Moderado",
+   "grupos": 5,
+   "ENC": 2.5415,
+   "peso_mayor_grupo": 0.5825,
+   "peso_2_mayores": 0.7643,
+   "DR": 1.9536
+  },
+  {
+   "corte": 0.3,
+   "cartera": "Agresivo",
+   "grupos": 17,
+   "ENC": 5.1607,
+   "peso_mayor_grupo": 0.2904,
+   "peso_2_mayores": 0.5303,
+   "DR": 1.4939
+  },
+  {
+   "corte": 0.5,
+   "cartera": "Agresivo",
+   "grupos": 9,
+   "ENC": 2.6881,
+   "peso_mayor_grupo": 0.5142,
+   "peso_2_mayores": 0.8169,
+   "DR": 1.4939
+  },
+  {
+   "corte": 0.7,
+   "cartera": "Agresivo",
+   "grupos": 5,
+   "ENC": 1.1374,
+   "peso_mayor_grupo": 0.9368,
+   "peso_2_mayores": 0.9712,
+   "DR": 1.4939
+  },
+  {
+   "corte": 0.3,
+   "cartera": "Markowitz (máx. Sharpe)",
+   "grupos": 17,
+   "ENC": 7.2243,
+   "peso_mayor_grupo": 0.2292,
+   "peso_2_mayores": 0.4304,
+   "DR": 2.0268
+  },
+  {
+   "corte": 0.5,
+   "cartera": "Markowitz (máx. Sharpe)",
+   "grupos": 9,
+   "ENC": 5.208,
+   "peso_mayor_grupo": 0.3168,
+   "peso_2_mayores": 0.5181,
+   "DR": 2.0268
+  },
+  {
+   "corte": 0.7,
+   "cartera": "Markowitz (máx. Sharpe)",
+   "grupos": 5,
+   "ENC": 2.6572,
+   "peso_mayor_grupo": 0.5623,
+   "peso_2_mayores": 0.7636,
+   "DR": 2.0268
+  },
+  {
+   "corte": 0.3,
+   "cartera": "Pesos iguales (26)",
+   "grupos": 17,
+   "ENC": 9.6571,
+   "peso_mayor_grupo": 0.2308,
+   "peso_2_mayores": 0.3846,
+   "DR": 1.7088
+  },
+  {
+   "corte": 0.5,
+   "cartera": "Pesos iguales (26)",
+   "grupos": 9,
+   "ENC": 5.3651,
+   "peso_mayor_grupo": 0.3077,
+   "peso_2_mayores": 0.5,
+   "DR": 1.7088
+  },
+  {
+   "corte": 0.7,
+   "cartera": "Pesos iguales (26)",
+   "grupos": 5,
+   "ENC": 1.7789,
+   "peso_mayor_grupo": 0.7308,
+   "peso_2_mayores": 0.8846,
+   "DR": 1.7088
+  }
+ ],
+ "lectura": [
+  "ENC es el número efectivo de grupos: 1 / suma(peso_grupo^2); más alto no siempre es mejor si la cartera no cambia.",
+  "El peso de los 2 mayores grupos muestra la concentración que el número de grupos esconde.",
+  "DR compara la volatilidad ponderada de los activos con la volatilidad de la cartera; mayor DR, más diversificación descriptiva.",
+  "La cofenética valida el árbol, no la decisión; una silueta baja advierte grupos poco separados."
+ ],
+ "quinta_cartera": {
+  "nombre": "Pesos iguales (26)",
+  "metricas": {
+   "activos": 26,
+   "grupos": 9,
+   "ENC": 5.365079365079365,
+   "peso_mayor_grupo": 0.3076923076923077,
+   "peso_2_mayores": 0.5,
+   "DR": 1.708827802281959,
+   "corr_media_pond": 0.29518254431876917,
+   "cofenetica": 0.8703998100999543,
+   "silueta": 0.27933283165118244,
+   "volatilidad_anual_pct": 18.28021032556015,
+   "origen": "pesos_iguales"
+  },
+  "grupos": [
+   [
+    "B",
+    "BHP",
+    "BVN",
+    "EPU",
+    "FSM",
+    "SCCO",
+    "XLB",
+    "XLI"
+   ],
+   [
+    "AMZN",
+    "GOOGL",
+    "META",
+    "XLC",
+    "XLY"
+   ],
+   [
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA",
+    "XLK"
+   ],
+   [
+    "XLP",
+    "XLV"
+   ],
+   [
+    "XLRE",
+    "XLU"
+   ],
+   [
+    "AAPL"
+   ],
+   [
+    "MSFT"
+   ],
+   [
+    "XLE"
+   ],
+   [
+    "XLF"
+   ]
+  ]
+ },
+ "comparacion": [
+  {
+   "cartera": "Conservador",
+   "ENC": 5.8335,
+   "peso_2_mayores": 0.4193,
+   "DR": 2.3428,
+   "volatilidad_anual_pct": 9.2058
+  },
+  {
+   "cartera": "Moderado",
+   "ENC": 5.5586,
+   "peso_2_mayores": 0.4933,
+   "DR": 1.9536,
+   "volatilidad_anual_pct": 15.5259
+  },
+  {
+   "cartera": "Pesos iguales (26)",
+   "ENC": 5.3651,
+   "peso_2_mayores": 0.5,
+   "DR": 1.7088,
+   "volatilidad_anual_pct": 18.2802
+  },
+  {
+   "cartera": "Markowitz (máx. Sharpe)",
+   "ENC": 5.208,
+   "peso_2_mayores": 0.5181,
+   "DR": 2.0268,
+   "volatilidad_anual_pct": 15.2436
+  },
+  {
+   "cartera": "Agresivo",
+   "ENC": 2.6881,
+   "peso_2_mayores": 0.8169,
+   "DR": 1.4939,
+   "volatilidad_anual_pct": 26.5048
+  }
+ ],
+ "validacion": {
+  "referencia": "la página recalcula en el navegador y compara con este JSON con tolerancia 1e-6",
+  "regla": "si una métrica difiere, se muestra el valor del navegador y se advierte; no se oculta"
+ }
+}
